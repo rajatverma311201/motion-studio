@@ -2,6 +2,7 @@ import {Node, Rect, Txt} from '@motion-canvas/2d';
 import {boxStyle, colors, fonts, radius, type ColorName} from '../theme';
 import {getTheme} from '../themes/active-theme';
 import type {TitleStyle} from '../themes/theme-types';
+import {squiggle} from '../sketch/doodles';
 
 import {Box} from '../sketch/box';
 /** Options for the large intro title block. */
@@ -22,6 +23,17 @@ export interface TitleBlockOptions {
 export function titleBlock(options: TitleBlockOptions): Node {
   const {text, fontSize = 168, y = 0} = options;
   const style = options.style ?? getTheme().hud.titleStyle;
+
+  if (style === 'scribble') {
+    // Hand-lettered title with a double squiggle underline; the width is an estimate of the text run.
+    const runWidth = Math.min(1500, text.length * fontSize * 0.5);
+    return (
+      <Node y={y}>
+        <Txt text={text} fontSize={fontSize} fontWeight={700} fontFamily={fonts.display} fill={colors.ink} />
+        {squiggle(-runWidth / 2, runWidth / 2, fontSize * 0.55, colors.brand)}
+      </Node>
+    ) as Node;
+  }
 
   if (style === 'plain') {
     return (

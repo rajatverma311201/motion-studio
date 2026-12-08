@@ -36,6 +36,18 @@ export function tintedSurface(accent: string): string {
 }
 
 /**
+ * The surface of a themed card: the plain colour (default `colors.surf`) in every theme except
+ * sketch themes, where it is the wash of the pen colour so the hatch has something to sit on.
+ *
+ * @example
+ * <Box fill={washedSurface(colors.cyan)} {...boxStyle(colors.cyan)} />
+ */
+export function washedSurface(accent: string, plain?: string): string {
+  const {shape, colors} = getTheme();
+  return shape.sketch ? tintedSurface(accent) : (plain ?? colors.surf);
+}
+
+/**
  * Border + elevation for a box, according to the active theme. accent = shadow/glow colour.
  *
  * @example

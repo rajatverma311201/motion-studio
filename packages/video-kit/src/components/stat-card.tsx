@@ -1,10 +1,11 @@
 import {Rect, Txt} from '@motion-canvas/2d';
-import {boxStyle, radius} from '../theme/box-style';
+import {boxStyle, radius, washedSurface} from '../theme/box-style';
 import {createRef} from '@motion-canvas/core';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
 import {Box} from '../sketch/box';
+import {textHalo} from '../sketch/text-halo';
 export interface StatCard {
   node: Rect;
   val: Txt;
@@ -28,7 +29,7 @@ export function statCard(
 ): StatCard {
   const val = createRef<Txt>();
   const node = (
-    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={washedSurface(color)} {...boxStyle(color, 8, 4)}>
       <Txt
         y={-h / 2 + 30}
         text={title}
@@ -37,8 +38,9 @@ export function statCard(
         fontSize={19}
         letterSpacing={3}
         fill={colors.mute}
+        {...textHalo(color)}
       />
-      <Txt ref={val} y={14} text={start} fontFamily={fonts.mono} fontWeight={700} fontSize={54} fill={colors.ink} />
+      <Txt ref={val} y={14} text={start} fontFamily={fonts.mono} fontWeight={700} fontSize={54} fill={colors.ink} {...textHalo(color)} />
     </Box>
   ) as Rect;
   return {node, val: val()};

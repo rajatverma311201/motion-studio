@@ -1,7 +1,8 @@
 import {Rect, Txt} from '@motion-canvas/2d';
-import {boxStyle, colors, fonts, radius} from '../theme';
+import {boxStyle, colors, fonts, radius, washedSurface} from '../theme';
 
 import {Box} from '../sketch/box';
+import {textHalo} from '../sketch/text-halo';
 /** Options for {@link verdictRow}. */
 export interface VerdictRowOptions {
   x: number;
@@ -34,7 +35,7 @@ export function verdictRow(options: VerdictRowOptions): Rect {
       width={w}
       height={VERDICT_ROW_HEIGHT}
       radius={radius(22)}
-      fill={colors.surf}
+      fill={washedSurface(color)}
       {...boxStyle(color, 8, 4)}
     >
       <Rect x={-w / 2 + tileW / 2} width={tileW} height={VERDICT_ROW_HEIGHT - 20} radius={radius(14)} fill={color}>
@@ -55,6 +56,7 @@ export function verdictRow(options: VerdictRowOptions): Rect {
         fontSize={44}
         letterSpacing={2}
         fill={colors.ink}
+        {...textHalo(color)}
       />
     </Box>
   ) as Rect;

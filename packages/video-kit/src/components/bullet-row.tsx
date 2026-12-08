@@ -1,9 +1,10 @@
 import {Rect, Txt} from '@motion-canvas/2d';
-import {boxStyle, radius} from '../theme/box-style';
+import {boxStyle, radius, washedSurface} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
 import {Box} from '../sketch/box';
+import {textHalo} from '../sketch/text-halo';
 /**
  * A rounded row card used for bullet points in the B+tree comparison scene.
  * Starts fully transparent so the scene can fade it in.
@@ -19,7 +20,7 @@ export function bulletRow(x: number, y: number, text: string, colour: string, w 
       width={w}
       height={62}
       radius={radius(14)}
-      fill={colors.surf}
+      fill={washedSurface(colour)}
       {...boxStyle(colour, 6, 3.5)}
       opacity={0}
     >
@@ -31,6 +32,7 @@ export function bulletRow(x: number, y: number, text: string, colour: string, w 
         fontWeight={700}
         fontSize={25}
         fill={colors.ink}
+        {...textHalo(colour)}
       />
     </Box>
   ) as Rect;

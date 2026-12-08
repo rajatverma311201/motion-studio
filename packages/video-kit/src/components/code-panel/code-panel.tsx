@@ -79,6 +79,7 @@ export function codePanel(options: CodePanelOptions): CodePanel {
       height={h}
       radius={radius(20)}
       fill={colors.code}
+      hatch={false}
       {...boxStyle(options.accent, 10, 4)}
     >
       <Rect y={-h / 2 + 32} width={options.w} height={64} fill={colors.surf2} radius={radius([20, 20, 0, 0])} />

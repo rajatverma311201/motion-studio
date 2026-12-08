@@ -10,6 +10,8 @@ export interface BoxProps extends RectProps {
   seed?: SignalValue<number>;
   /** Draw the outline as a dashed line (group frames). Uses the theme's dash pattern. */
   dashed?: SignalValue<boolean>;
+  /** Set false to skip the hatch lines (code panels, where they would cross the code). */
+  hatch?: SignalValue<boolean>;
 }
 
 /**
@@ -31,6 +33,10 @@ export class Box extends Rect {
   @initial(false)
   @signal()
   public declare readonly dashed: SimpleSignal<boolean, this>;
+
+  @initial(true)
+  @signal()
+  public declare readonly hatch: SimpleSignal<boolean, this>;
 
   private cacheKey = '';
   private cachePaths: PathData[] = [];
@@ -85,7 +91,7 @@ export class Box extends Rect {
     }
 
     const wantsHatch = sketch.fill === 'hatch' || sketch.fill === 'both';
-    if (wantsHatch && hasStroke && !dashed) {
+    if (wantsHatch && hasStroke && !dashed && this.hatch()) {
       context.save();
       drawPath(context, paths[0]);
       context.clip();

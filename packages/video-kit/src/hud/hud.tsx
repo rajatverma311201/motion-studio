@@ -7,6 +7,8 @@ import type {ThemeHud} from '../themes/theme-types';
 import {pillRow} from './pill-row';
 
 import {Box} from '../sketch/box';
+import {squiggle, tapeNode} from '../sketch/doodles';
+import {PaperBackground} from '../sketch/paper-background';
 /** One chapter of a lesson: its HUD label and accent colour. */
 export interface SectionDef {
   name: string;
@@ -66,6 +68,25 @@ function captionBar(hud: ThemeHud): Rect {
     ) as Rect;
   }
 
+  if (hud.captionStyle === 'note') {
+    // A taped sticky note. The 0.6 degree tilt is constant, so it never wobbles from frame to frame.
+    return (
+      <Box
+        y={462}
+        width={1740}
+        height={78}
+        radius={radius(14)}
+        rotation={0.6}
+        hatch={false}
+        fill={colors.surf2}
+        {...boxStyle(colors.brand, 0, 3.5)}
+      >
+        {tapeNode(-820, -38, colors.pink)}
+        {tapeNode(820, -38, colors.cyan)}
+      </Box>
+    ) as Rect;
+  }
+
   if (hud.captionStyle === 'outline') {
     return (
       <Rect
@@ -88,6 +109,15 @@ function captionBar(hud: ThemeHud): Rect {
 /** The little caption label, or null when the theme hides it. */
 function captionLabelChip(hud: ThemeHud): Rect | null {
   if (hud.captionLabel === null) return null;
+  if (hud.captionStyle === 'note') {
+    // A small hand-lettered tag with a squiggle under it, instead of a filled chip.
+    return (
+      <Rect x={-800} y={456} width={92} height={40}>
+        <Txt text={hud.captionLabel} fontFamily={fonts.display} fontWeight={700} fontSize={26} letterSpacing={2} fill={colors.brand} />
+        {squiggle(-34, 34, 20, colors.brand)}
+      </Rect>
+    ) as Rect;
+  }
   const outline = hud.captionStyle === 'outline';
   return (
     <Rect
@@ -129,7 +159,7 @@ export function buildHud(view: View2D, title: string, defs: SectionDef[], option
 
   const {hud} = getTheme();
   const grid: Line[] = [];
-  if (hud.gridVisible && hud.gridSize > 0) {
+  if (!hud.backdrop && hud.gridVisible && hud.gridSize > 0) {
     for (let x = -960; x <= 960; x += hud.gridSize)
       grid.push(
         (
@@ -157,7 +187,9 @@ export function buildHud(view: View2D, title: string, defs: SectionDef[], option
         ) as Line,
       );
   }
-  view.add(<Node zIndex={-10}>{grid}</Node>);
+  view.add(
+    hud.backdrop ? <PaperBackground zIndex={-10} frameWidth={1920} frameHeight={1080} /> : <Node zIndex={-10}>{grid}</Node>,
+  );
 
   const n = defs.length;
   const layout = options.pills;

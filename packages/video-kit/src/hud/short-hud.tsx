@@ -5,6 +5,7 @@ import {hudState, type SectionDef} from './hud';
 import {SHORT_CAPTION, SHORT_PROGRESS, SHORT_TITLE, progressSegments} from './short-layout';
 
 import {Box} from '../sketch/box';
+import {PaperBackground} from '../sketch/paper-background';
 /**
  * Build the portrait HUD for a Short: a chapter progress bar, a title chip and
  * the two-line caption zone. It fills the same `hudState` refs as the landscape
@@ -27,7 +28,7 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
 
   const {hud} = getTheme();
   const grid: Line[] = [];
-  if (hud.gridVisible && hud.gridSize > 0) {
+  if (!hud.backdrop && hud.gridVisible && hud.gridSize > 0) {
     for (let x = -540; x <= 540; x += hud.gridSize) {
       grid.push(
         (
@@ -57,7 +58,9 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
       );
     }
   }
-  view.add(<Node zIndex={-10}>{grid}</Node>);
+  view.add(
+    hud.backdrop ? <PaperBackground zIndex={-10} frameWidth={1080} frameHeight={1920} /> : <Node zIndex={-10}>{grid}</Node>,
+  );
 
   hudState.pills = defs.map(
     (_, i) =>

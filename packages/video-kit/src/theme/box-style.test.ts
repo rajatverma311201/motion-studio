@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {boxStyle, radius, tintedSurface} from './box-style';
+import {boxStyle, radius, tintedSurface, washedSurface} from './box-style';
 import {setActiveTheme} from '../themes/active-theme';
 import {mix, withAlpha} from '../themes/color-utils';
 import {neubrutalTheme} from '../themes/neubrutal';
@@ -67,6 +67,20 @@ describe('tintedSurface', () => {
     }
     useElevation('test-tint-sketch-none', 'none', {sketch: {...SKETCH, fill: 'none'}});
     expect(tintedSurface(accent())).toBe(colors.surf);
+  });
+});
+
+describe('washedSurface', () => {
+  it('is the plain colour in every theme without sketch', () => {
+    useElevation('test-wash-plain', 'none');
+    const {colors} = neubrutalTheme.variants.dark;
+    expect(washedSurface(accent())).toBe(colors.surf);
+    expect(washedSurface(accent(), colors.surf2)).toBe(colors.surf2);
+  });
+
+  it('is the pen-colour wash in a sketch theme', () => {
+    useElevation('test-wash-sketch', 'none', {sketch: SKETCH});
+    expect(washedSurface(accent(), '#123456')).toBe(tintedSurface(accent()));
   });
 });
 
