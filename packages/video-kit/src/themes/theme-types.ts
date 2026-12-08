@@ -1,7 +1,11 @@
 export type AccentSlot = 'lime' | 'pink' | 'cyan' | 'yellow' | 'violet' | 'orange' | 'red';
 export type ElevationStyle = 'hard' | 'soft' | 'glow' | 'none';
-export type CaptionStyle = 'bar' | 'tonal' | 'outline';
-export type TitleStyle = 'slab' | 'plain' | 'pill';
+export type CaptionStyle = 'bar' | 'tonal' | 'outline' | 'note';
+export type TitleStyle = 'slab' | 'plain' | 'pill' | 'scribble';
+export type GridStyle = 'lines' | 'dots' | 'ruled';
+export type SketchFill = 'hatch' | 'wash' | 'both' | 'none';
+export type SketchStrokeFrom = 'accent' | 'border';
+export type BackdropKind = 'paper' | 'chalkboard';
 
 /** Accent slots are SEMANTIC slots, not literal hues: lime = positive / primary highlight, red = danger,
  *  cyan = info, yellow = warning / focus, pink = secondary highlight, violet = structure, orange = attention. */
@@ -29,11 +33,46 @@ export interface ThemeColors {
   limeBg: string; // tinted background for "good" rows
 }
 
+/** Hand-drawn look of boxes and connectors. Optional: themes without it keep crisp vector shapes.
+ *  All lengths are px on the 1920x1080 canvas. Geometry is deterministic: same seed, same wobble. */
+export interface ThemeSketch {
+  roughness: number; // max wobble of a stroke in px (0 = perfectly straight)
+  passes: number; // outline passes; 2 = the classic doubled pencil line
+  seed: number; // base seed of the wobble
+  strokeFrom: SketchStrokeFrom; // outline takes the accent colour or the border colour
+  fill: SketchFill; // how a box is filled
+  washAmount: number; // 0..1 strength of the flat colour wash
+  hatchGap: number; // px between hatch lines
+  hatchAlpha: number; // 0..1 hatch opacity
+  dashed: [number, number]; // dash pattern of dashed outlines
+  highlight: string; // marker-highlight colour
+  highlightAlpha: number; // 0..1
+}
+
+export interface ThemeBackdropCloud {
+  color: string;
+  x: number; // 0..1 across the frame
+  y: number; // 0..1 down the frame
+  radius: number; // 0..1 of the frame width
+}
+
+/** Painted background replacing the flat `colors.bg` fill. Rendered once, drawn as one image per frame. */
+export interface ThemeBackdrop {
+  kind: BackdropKind;
+  centre: string; // colour in the middle
+  edge: string; // colour at the corners
+  speckle: number; // 0..1 grain strength
+  haze: number; // 0..1 soft mottling strength
+  clouds: ThemeBackdropCloud[];
+  smudges: number; // chalk smudge count (chalkboard only)
+}
+
 export interface ThemeShape {
   radiusScale: number; // multiplies every radius literal (1 = today's look); values >= 100 (pills) are not scaled
   borderWidthScale: number; // multiplies border widths; 0 = no borders; otherwise never below 1.5 px
   elevation: ElevationStyle; // hard offset | soft blurred | accent glow | none
   elevationScale: number; // multiplies shadow offset / blur
+  sketch?: ThemeSketch; // present = boxes and connectors are drawn by hand
 }
 
 export interface ThemeHud {
@@ -42,6 +81,8 @@ export interface ThemeHud {
   captionStyle: CaptionStyle;
   captionLabel: string | null; // text of the little label in the caption bar (today "NOTE"); null hides it
   titleStyle: TitleStyle;
+  gridStyle?: GridStyle; // default 'lines'
+  backdrop?: ThemeBackdrop; // default: flat colours.bg
 }
 
 export interface ThemeFonts {

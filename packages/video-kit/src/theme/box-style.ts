@@ -18,8 +18,9 @@ export function borderWidth(base: number): number {
 
 /**
  * A surface that carries the accent when the theme's elevation does not.
- * Hard shadows and glows already show the accent; soft and flat themes get a
- * subtle tint instead so semantic colours do not disappear.
+ * Hard shadows and glows already show the accent, and sketch themes draw it as a
+ * hatch or wash; soft and flat themes get a subtle tint instead so semantic
+ * colours do not disappear.
  *
  * @example
  * <Rect fill={tintedSurface(colors.lime)} {...boxStyle(colors.lime, 6, 3.5)} />
@@ -27,6 +28,8 @@ export function borderWidth(base: number): number {
 export function tintedSurface(accent: string): string {
   const {shape, colors} = getTheme();
   if (shape.elevation === 'hard' || shape.elevation === 'glow') return colors.surf;
+  // Sketch themes show the accent as a hatch / wash inside the box, so the surface stays neutral.
+  if (shape.sketch) return colors.surf;
   return mix(colors.surf, accent, 0.22);
 }
 

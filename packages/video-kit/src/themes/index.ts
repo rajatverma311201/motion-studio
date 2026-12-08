@@ -20,15 +20,22 @@ export {tokyoNightTheme} from './tokyo-night';
 export {DEFAULT_MODE, DEFAULT_THEME_ID, getThemeById, registerTheme, themeIds, themes} from './registry';
 export type {
   AccentSlot,
+  BackdropKind,
   CaptionStyle,
   ElevationStyle,
+  GridStyle,
   ResolvedTheme,
   Theme,
+  SketchFill,
+  SketchStrokeFrom,
+  ThemeBackdrop,
+  ThemeBackdropCloud,
   ThemeColors,
   ThemeFonts,
   ThemeHud,
   ThemeMode,
   ThemeShape,
+  ThemeSketch,
   ThemeVariant,
   TitleStyle,
 } from './theme-types';

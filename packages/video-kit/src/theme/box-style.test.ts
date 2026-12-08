@@ -1,11 +1,11 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {boxStyle, radius} from './box-style';
+import {boxStyle, radius, tintedSurface} from './box-style';
 import {setActiveTheme} from '../themes/active-theme';
 import {withAlpha} from '../themes/color-utils';
 import {neubrutalTheme} from '../themes/neubrutal';
 import {DEFAULT_THEME_ID, registerTheme} from '../themes/registry';
 import {SOFT_SHADOW_DARK, SOFT_SHADOW_LIGHT} from './shadows';
-import type {ElevationStyle, Theme, ThemeMode, ThemeShape} from '../themes/theme-types';
+import type {ElevationStyle, Theme, ThemeMode, ThemeShape, ThemeSketch} from '../themes/theme-types';
 
 function accent(): string {
   return neubrutalTheme.variants.dark.colors.pink;
@@ -31,6 +31,37 @@ function useElevation(id: string, elevation: ElevationStyle, overrides: Partial<
 }
 
 afterEach(() => setActiveTheme(DEFAULT_THEME_ID));
+
+const SKETCH: ThemeSketch = {
+  roughness: 2,
+  passes: 2,
+  seed: 1,
+  strokeFrom: 'accent',
+  fill: 'hatch',
+  washAmount: 0.2,
+  hatchGap: 13,
+  hatchAlpha: 0.3,
+  dashed: [17, 12],
+  highlight: '#FFE04A',
+  highlightAlpha: 0.6,
+};
+
+describe('tintedSurface', () => {
+  it('keeps the plain surface for hard shadows and glows', () => {
+    useElevation('test-tint-hard', 'hard');
+    expect(tintedSurface(accent())).toBe(neubrutalTheme.variants.dark.colors.surf);
+  });
+
+  it('tints the surface for soft and flat themes', () => {
+    useElevation('test-tint-none', 'none');
+    expect(tintedSurface(accent())).not.toBe(neubrutalTheme.variants.dark.colors.surf);
+  });
+
+  it('keeps the plain surface for sketch themes, which draw the accent as hatch or wash', () => {
+    useElevation('test-tint-sketch', 'none', {sketch: SKETCH});
+    expect(tintedSurface(accent())).toBe(neubrutalTheme.variants.dark.colors.surf);
+  });
+});
 
 describe('boxStyle', () => {
   it('keeps the hard offset shadow and border', () => {

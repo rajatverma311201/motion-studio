@@ -5,6 +5,7 @@ export * from './crypto-demo';
 export * from './hud';
 export * from './jwt';
 export * from './lesson';
+export * from './sketch';
 export * from './theme';
 export * from './themes';
 export * from './tree';
