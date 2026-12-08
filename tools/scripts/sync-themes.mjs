@@ -35,11 +35,16 @@ function variantData(variant) {
       radiusScale: variant.shape.radiusScale,
       borderWidthScale: variant.shape.borderWidthScale,
       elevation: variant.shape.elevation,
+      sketch: variant.shape.sketch
+        ? {roughness: variant.shape.sketch.roughness, passes: variant.shape.sketch.passes, fill: variant.shape.sketch.fill}
+        : null,
     },
     hud: {
       captionStyle: variant.hud.captionStyle,
       titleStyle: variant.hud.titleStyle,
       gridVisible: variant.hud.gridVisible,
+      gridStyle: variant.hud.gridStyle ?? 'lines',
+      backdrop: variant.hud.backdrop ? variant.hud.backdrop.kind : null,
     },
   };
 }

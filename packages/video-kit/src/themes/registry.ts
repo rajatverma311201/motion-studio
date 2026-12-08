@@ -4,6 +4,7 @@ import {neubrutalTheme} from './neubrutal';
 import {notebookTheme} from './notebook';
 import {paperEditorialTheme} from './paper-editorial';
 import {shadcnTheme} from './shadcn';
+import {sketchbookTheme} from './sketchbook';
 import {terminalGreenTheme} from './terminal-green';
 import {tokyoNightTheme} from './tokyo-night';
 // </generated:imports>
@@ -23,6 +24,7 @@ export const themes: Record<string, Theme> = {
   'terminal-green': terminalGreenTheme,
   'paper-editorial': paperEditorialTheme,
   blueprint: blueprintTheme,
+  sketchbook: sketchbookTheme,
   // </generated:entries>
 };
 

@@ -59,7 +59,7 @@ test('writes fonts, shape and hud for every theme variant', async t => {
     env: {...process.env, MOTION_STUDIO_ROOT: root},
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /synced 7 themes/);
+  assert.match(result.stdout, /synced 8 themes/);
 
   const file = path.join(root, 'apps/docs/src/generated/themes.json');
   const raw = await readFile(file, 'utf8');
@@ -68,7 +68,7 @@ test('writes fonts, shape and hud for every theme variant', async t => {
 
   const data = JSON.parse(raw);
   assert.equal(data.defaultThemeId, 'neubrutal');
-  assert.equal(data.themes.length, 7);
+  assert.equal(data.themes.length, 8);
 
   for (const theme of data.themes) {
     assert.deepEqual(Object.keys(theme), ['id', 'name', 'family', 'description', 'defaultMode', 'fonts', 'variants']);
@@ -96,12 +96,15 @@ test('writes fonts, shape and hud for every theme variant', async t => {
         assert.ok(value.length > 0, `${theme.id}/${mode} colors.${key} is not empty`);
       }
 
-      assert.deepEqual(Object.keys(variant.shape), ['radiusScale', 'borderWidthScale', 'elevation']);
+      assert.deepEqual(Object.keys(variant.shape), ['radiusScale', 'borderWidthScale', 'elevation', 'sketch']);
+      assert.ok(variant.shape.sketch === null || typeof variant.shape.sketch.roughness === 'number', `${theme.id}/${mode} sketch is null or a summary`);
       assert.equal(typeof variant.shape.radiusScale, 'number', `${theme.id}/${mode} radiusScale is a number`);
       assert.equal(typeof variant.shape.borderWidthScale, 'number', `${theme.id}/${mode} borderWidthScale is a number`);
       assert.ok(variant.shape.elevation.length > 0, `${theme.id}/${mode} elevation is not empty`);
 
-      assert.deepEqual(Object.keys(variant.hud), ['captionStyle', 'titleStyle', 'gridVisible']);
+      assert.deepEqual(Object.keys(variant.hud), ['captionStyle', 'titleStyle', 'gridVisible', 'gridStyle', 'backdrop']);
+      assert.ok(['lines', 'dots', 'ruled'].includes(variant.hud.gridStyle), `${theme.id}/${mode} gridStyle is known`);
+      assert.ok([null, 'paper', 'chalkboard'].includes(variant.hud.backdrop), `${theme.id}/${mode} backdrop is null or a kind`);
       assert.ok(variant.hud.captionStyle.length > 0, `${theme.id}/${mode} captionStyle is not empty`);
       assert.ok(variant.hud.titleStyle.length > 0, `${theme.id}/${mode} titleStyle is not empty`);
       assert.equal(typeof variant.hud.gridVisible, 'boolean', `${theme.id}/${mode} gridVisible is a boolean`);
@@ -115,6 +118,11 @@ test('writes fonts, shape and hud for every theme variant', async t => {
     display: 'Space Grotesk',
   });
   assert.equal(byId['paper-editorial'].fonts.display, 'Fraunces');
+  assert.deepEqual(byId.sketchbook.fonts, {sans: 'Patrick Hand', mono: 'Courier Prime', display: 'Kalam'});
+  assert.equal(byId.sketchbook.variants.light.hud.backdrop, 'paper');
+  assert.equal(byId.sketchbook.variants.dark.hud.backdrop, 'chalkboard');
+  assert.equal(byId.sketchbook.variants.light.shape.sketch.fill, 'hatch');
+  assert.equal(byId.neubrutal.variants.dark.shape.sketch, null);
   assert.equal(byId['terminal-green'].fonts.sans, 'JetBrains Mono');
   assert.equal(byId['terminal-green'].variants.dark.shape.elevation, 'glow');
 });

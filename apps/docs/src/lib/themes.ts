@@ -2,8 +2,10 @@ import themesData from '@/generated/themes.json';
 
 export type ThemeMode = 'dark' | 'light';
 export type ElevationStyle = 'hard' | 'soft' | 'glow' | 'none';
-export type CaptionStyle = 'bar' | 'tonal' | 'outline';
-export type TitleStyle = 'slab' | 'plain' | 'pill';
+export type CaptionStyle = 'bar' | 'tonal' | 'outline' | 'note';
+export type TitleStyle = 'slab' | 'plain' | 'pill' | 'scribble';
+export type GridStyle = 'lines' | 'dots' | 'ruled';
+export type SketchFill = 'hatch' | 'wash' | 'both' | 'none';
 
 export interface ThemeFonts {
   sans: string;
@@ -15,12 +17,17 @@ export interface ThemeShape {
   radiusScale: number;
   borderWidthScale: number;
   elevation: ElevationStyle;
+  /** Present for hand-drawn themes. */
+  sketch: {roughness: number; passes: number; fill: SketchFill} | null;
 }
 
 export interface ThemeHud {
   captionStyle: CaptionStyle;
   titleStyle: TitleStyle;
   gridVisible: boolean;
+  gridStyle: GridStyle;
+  /** Painted background, or null for a flat colour. */
+  backdrop: 'paper' | 'chalkboard' | null;
 }
 
 export interface ThemeVariant {

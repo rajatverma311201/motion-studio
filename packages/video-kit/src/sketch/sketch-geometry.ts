@@ -241,7 +241,7 @@ export function handCircle(cx: number, cy: number, radius: number, seed: number,
 export const SQUIGGLE_WIDTHS: readonly [number, number] = [6, 4];
 
 /**
- * The marker "squiggle" under a word: a sine-ish wave plus a second, shorter wave 16 px below.
+ * The marker "squiggle" under a word: a gentle wave (8 px amplitude, 60 px period) plus a second, shorter wave 22 px below.
  *
  * @example
  * const [first, second] = squiggleUnderline(-200, 200, 0, 3);
@@ -251,8 +251,8 @@ export function squiggleUnderline(
   x2: number,
   y: number,
   seed: number,
-  amplitude = 7,
-  wavelength = 17,
+  amplitude = 8,
+  wavelength = 60,
 ): [PathData, PathData] {
   const wave = (from: number, to: number, baseY: number, pass: number): PathData => {
     const random = seededRandom(mixSeed(seed, pass, Math.round(to - from)));
@@ -268,7 +268,7 @@ export function squiggleUnderline(
     return polylinePath(points);
   };
   const length = x2 - x1;
-  return [wave(x1, x2, y, 0), wave(x1 + length * 0.05, x1 + length * 0.95, y + 16, 1)];
+  return [wave(x1, x2, y, 0), wave(x1 + length * 0.05, x1 + length * 0.95, y + 22, 1)];
 }
 
 /**

@@ -19,6 +19,7 @@
     "sync": "pnpm sync:themes && pnpm sync:lessons",
     "new:lesson": "node --import tsx tools/scripts/new-lesson.mjs",
     "new:theme": "node --import tsx tools/scripts/new-theme.mjs",
+    "preview:sketch": "node --import tsx tools/scripts/sketch-preview.mjs",
     "gen:jwt-fixtures": "node --import tsx tools/scripts/gen-jwt-fixtures.mjs",
     "gen:signature-fixture": "node tools/scripts/gen-signature-fixture.mjs",
     "status": "node tools/scripts/lesson-status.mjs",

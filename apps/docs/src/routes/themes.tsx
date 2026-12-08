@@ -360,6 +360,7 @@ function ThemesPage() {
                   <p className="mt-1">
                     Radius ×{variant.shape.radiusScale} · border ×{variant.shape.borderWidthScale} · elevation{' '}
                     {variant.shape.elevation}
+                    {variant.shape.sketch ? ' · hand-drawn' : ''}
                   </p>
                 </div>
                 <div className="rounded-md border border-fd-border bg-fd-background p-2">
@@ -367,6 +368,7 @@ function ThemesPage() {
                   <p className="mt-1">
                     Caption {variant.hud.captionStyle} · title {variant.hud.titleStyle} · grid{' '}
                     {variant.hud.gridVisible ? 'on' : 'off'}
+                    {variant.hud.backdrop ? ` · ${variant.hud.backdrop} backdrop` : ''}
                   </p>
                 </div>
               </div>

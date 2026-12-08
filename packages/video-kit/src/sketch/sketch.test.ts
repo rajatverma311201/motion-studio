@@ -153,7 +153,7 @@ describe('handCircle', () => {
 });
 
 describe('squiggleUnderline', () => {
-  it('draws two waves, the second shorter and 16 px lower', () => {
+  it('draws two waves, the second shorter and lower', () => {
     const [first, second] = squiggleUnderline(0, 200, 0, 3);
     const a = pathPoints(first);
     const b = pathPoints(second);
@@ -162,7 +162,7 @@ describe('squiggleUnderline', () => {
     expect(b[b.length - 1].x - b[0].x).toBeCloseTo(180, 6);
     const mean = (pts: {y: number}[]): number => pts.reduce((sum, p) => sum + p.y, 0) / pts.length;
     expect(mean(b) - mean(a)).toBeGreaterThan(10);
-    for (const point of a) expect(Math.abs(point.y)).toBeLessThanOrEqual(7 * 1.15 + 1e-6);
+    for (const point of a) expect(Math.abs(point.y)).toBeLessThanOrEqual(8 * 1.15 + 1e-6);
   });
 });
 

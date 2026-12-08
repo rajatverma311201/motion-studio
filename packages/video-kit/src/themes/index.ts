@@ -15,6 +15,7 @@ export {notebookTheme} from './notebook';
 export {paperEditorialTheme} from './paper-editorial';
 export {resolveProjectName, type LessonLook} from './project-name';
 export {shadcnTheme} from './shadcn';
+export {sketchbookTheme} from './sketchbook';
 export {terminalGreenTheme} from './terminal-green';
 export {tokyoNightTheme} from './tokyo-night';
 export {DEFAULT_MODE, DEFAULT_THEME_ID, getThemeById, registerTheme, themeIds, themes} from './registry';
