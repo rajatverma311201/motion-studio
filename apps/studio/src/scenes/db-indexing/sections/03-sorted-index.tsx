@@ -1,7 +1,6 @@
 import {Circle, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, sequence, waitFor} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   chipText,
   colors,
   countTo,
@@ -13,8 +12,7 @@ import {
   shake,
   statCard,
   boxStyle,
-  radius,
-} from '@motion-studio/video-kit';
+  radius,} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ SORTED INDEX + BINARY SEARCH
@@ -91,7 +89,7 @@ export function* sortedIndexSection(view: View2D): ThreadGenerator {
       ) as Rect,
   );
   const ptr = (
-    <Line
+    <SketchLine
       points={[
         [xAt(9), Y + 46],
         [xAt(9), Y + 70],

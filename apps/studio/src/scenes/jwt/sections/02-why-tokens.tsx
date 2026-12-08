@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, sequence, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  borderWidth,
+import {SketchLine, borderWidth,
   colors,
   compareTable,
   fonts,
@@ -12,8 +11,7 @@ import {
   say,
   sequenceDiagram,
   titledPanel,
-  withAlpha,
-} from '@motion-studio/video-kit';
+  withAlpha,} from '@motion-studio/video-kit';
 import {WHY} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';
@@ -87,7 +85,7 @@ export function* whyTokensSection(view: View2D): ThreadGenerator {
         fontSize={18}
         fill={colors.cyan}
       />
-      <Line
+      <SketchLine
         y={-48}
         points={[
           [-WHY.store.w / 2 + 20, 0],
@@ -145,7 +143,7 @@ export function* whyTokensSection(view: View2D): ThreadGenerator {
 
   const lookup = (
     <Node opacity={0}>
-      <Line
+      <SketchLine
         points={[
           [-15, 80],
           [WHY.store.x - WHY.store.w / 2, 80],

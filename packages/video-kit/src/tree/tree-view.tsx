@@ -9,6 +9,7 @@ import {layoutTree, nodeWidth} from './tree-layout';
 import type {Key, Snap, TNode} from './tree-types';
 
 import {Box} from '../sketch/box';
+import {SketchLine} from '../sketch/sketch-line';
 /**
  * Animated tree renderer. Feed it snapshots (Snap) and it moves, creates and
  * removes node boxes so that splits, merges and new roots animate smoothly.
@@ -226,7 +227,7 @@ export class TreeView {
         const cv = this.vis.get(c)!;
         const idx = createSignal(i);
         const line = (
-          <Line
+          <SketchLine
             stroke={colors.ink}
             lineWidth={3.5}
             opacity={0}
@@ -268,7 +269,7 @@ export class TreeView {
         const va = this.vis.get(a)!;
         const vb = this.vis.get(b)!;
         const line = (
-          <Line
+          <SketchLine
             stroke={colors.lime}
             lineWidth={4}
             endArrow

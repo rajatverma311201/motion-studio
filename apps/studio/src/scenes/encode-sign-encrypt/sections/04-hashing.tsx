@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  CAPTIONS,
+import {SketchLine, CAPTIONS,
   DEMO_BITS_DIFFERENT,
   DEMO_MESSAGE,
   DEMO_SHA256,
@@ -23,8 +22,7 @@ import {
   shortHex,
   slam,
   stamp,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {HASHING, MESSAGE} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';
@@ -101,7 +99,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
   }) as Node;
   const oneWay = (
     <Node x={HASHING.oneWay.x} y={HASHING.oneWay.y}>
-      <Line
+      <SketchLine
         y={-12}
         points={[
           [-400, 0],
@@ -112,7 +110,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
         endArrow
         arrowSize={20}
       />
-      <Line
+      <SketchLine
         y={18}
         points={[
           [320, 0],
@@ -125,7 +123,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
         arrowSize={16}
         opacity={0.7}
       />
-      <Line
+      <SketchLine
         y={18}
         points={[
           [-38, -22],
@@ -135,7 +133,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
         lineWidth={5}
         lineCap="round"
       />
-      <Line
+      <SketchLine
         y={18}
         points={[
           [38, -22],

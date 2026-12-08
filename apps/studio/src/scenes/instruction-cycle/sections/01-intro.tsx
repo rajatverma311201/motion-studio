@@ -1,6 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeOutBack, easeOutCubic, sequence, waitFor} from '@motion-canvas/core';
-import {boxStyle, chip, colors, fonts, leave, pop, radius, say, titleBlock} from '@motion-studio/video-kit';
+import {SketchLine, boxStyle, chip, colors, fonts, leave, pop, radius, say, titleBlock} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 00 INTRO
@@ -48,7 +48,7 @@ export function* introSection(view: View2D): ThreadGenerator {
       (<Txt x={x} y={290} text="→" fontFamily={fonts.mono} fontWeight={700} fontSize={40} fill={colors.mute} />) as Txt,
   );
   const loop = (
-    <Line
+    <SketchLine
       points={[
         [420, 340],
         [470, 380],

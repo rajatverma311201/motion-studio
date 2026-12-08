@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   colors,
   countTo,
   fonts,
@@ -13,8 +12,7 @@ import {
   statCard,
   boxStyle,
   radius,
-  withAlpha,
-} from '@motion-studio/video-kit';
+  withAlpha,} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ FULL TABLE SCAN
@@ -95,7 +93,7 @@ export function* scanSection(view: View2D): ThreadGenerator {
         letterSpacing={3}
         fill={colors.mute}
       />
-      <Line
+      <SketchLine
         points={[
           [-330, -212],
           [330, -212],

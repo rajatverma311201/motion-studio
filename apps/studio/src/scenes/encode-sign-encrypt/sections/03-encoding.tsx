@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  BASIC_AUTH_EXAMPLE,
+import {SketchLine, BASIC_AUTH_EXAMPLE,
   CAPTIONS,
   DEMO_BASE64,
   DEMO_HEX,
@@ -22,8 +21,7 @@ import {
   say,
   slam,
   stamp,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {ENCODING, MESSAGE} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';
@@ -89,7 +87,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
         fill={colors.mute}
       />
       {keyIcon({x: -120, y: 0, size: 88, color: colors.red})}
-      <Line
+      <SketchLine
         points={[
           [-164, -56],
           [-76, 56],
@@ -138,7 +136,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
     fs: 20,
   });
   const arrow = (
-    <Line
+    <SketchLine
       x={ENCODING.arrow.x}
       y={ENCODING.arrow.y}
       points={[

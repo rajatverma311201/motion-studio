@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {
-  ADD_PROGRAM,
+import {SketchLine, ADD_PROGRAM,
   assemble,
   boxStyle,
   chip,
@@ -21,8 +20,7 @@ import {
   toHex,
   valuePacket,
   writeCell,
-  writeRegister,
-} from '@motion-studio/video-kit';
+  writeRegister,} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 03 LOADING
@@ -182,7 +180,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
     </Box>
   ) as Rect;
   const crossA = (
-    <Line
+    <SketchLine
       points={[
         [-800, 205],
         [-740, 145],
@@ -194,7 +192,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const crossB = (
-    <Line
+    <SketchLine
       points={[
         [-740, 205],
         [-800, 145],
@@ -249,7 +247,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
     const top = memory.rowY(from) - 22;
     const bottom = memory.rowY(to) + 22;
     const line = (
-      <Line
+      <SketchLine
         points={[
           [330, top],
           [318, top],

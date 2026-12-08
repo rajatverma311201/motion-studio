@@ -1,6 +1,6 @@
 import {Circle, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeOutCubic, sequence, waitFor} from '@motion-canvas/core';
-import {chip, colors, fonts, leave, pop, say, shake, boxStyle, radius} from '@motion-studio/video-kit';
+import {SketchLine, chip, colors, fonts, leave, pop, say, shake, boxStyle, radius} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 03 ACID
@@ -117,7 +117,7 @@ export function* acidSection(view: View2D): ThreadGenerator {
         ) as Rect;
         const w1 = tx('writing…', -115, 20, {fill: colors.mute});
         const arrow = (
-          <Line
+          <SketchLine
             points={[
               [60, -30],
               [18, -30],

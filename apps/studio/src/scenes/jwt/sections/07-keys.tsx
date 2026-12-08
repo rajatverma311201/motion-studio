@@ -1,7 +1,6 @@
 import {Line, Node, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   codePanel,
   colors,
   ES256_JWK,
@@ -15,8 +14,7 @@ import {
   say,
   slam,
   stamp,
-  titledPanel,
-} from '@motion-studio/video-kit';
+  titledPanel,} from '@motion-studio/video-kit';
 import {KEYS} from '../layout';
 import {shortenMiddle} from '../shorten';
 
@@ -71,7 +69,7 @@ export function* keysSection(view: View2D): ThreadGenerator {
   const arrows = [KEYS.service1, KEYS.service2, KEYS.service3].map(
     service =>
       (
-        <Line
+        <SketchLine
           points={[
             [KEYS.authServer.x + KEYS.authServer.w / 2, KEYS.authServer.y],
             [service.x - service.w / 2, service.y],
@@ -133,7 +131,7 @@ export function* keysSection(view: View2D): ThreadGenerator {
 
   const forged = (
     <Node opacity={0}>
-      <Line
+      <SketchLine
         points={[
           [KEYS.service2.x + KEYS.service2.w / 2, KEYS.service2.y],
           [KEYS.forged.x - KEYS.forged.w / 2, KEYS.forged.y],

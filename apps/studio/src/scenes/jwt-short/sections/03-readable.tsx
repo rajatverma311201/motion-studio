@@ -1,7 +1,6 @@
 import {Line, Node, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, easeInOutCubic, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   codePanel,
   colors,
   focusLine,
@@ -15,8 +14,7 @@ import {
   say,
   slam,
   stamp,
-  tokenStrip,
-} from '@motion-studio/video-kit';
+  tokenStrip,} from '@motion-studio/video-kit';
 import {READABLE} from '../layout';
 
 function jsonLines(source: string): string[] {
@@ -56,7 +54,7 @@ export function* readableSection(view: View2D): ThreadGenerator {
     fs: 22,
   });
   const arrow = (
-    <Line
+    <SketchLine
       points={[
         [0, -505],
         [0, -405],

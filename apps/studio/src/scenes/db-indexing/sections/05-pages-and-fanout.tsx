@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, easeInOutCubic, waitFor} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   colors,
   countTo,
   fonts,
@@ -11,8 +10,7 @@ import {
   pop,
   say,
   boxStyle,
-  radius,
-} from '@motion-studio/video-kit';
+  radius,} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ PAGES + FANOUT
@@ -144,7 +142,7 @@ export function* pagesAndFanoutSection(view: View2D): ThreadGenerator {
       const xa = -250 + (Math.floor((j * nA) / nB) - (nA - 1) / 2) * (wA + gA);
       const xb = -250 + (j - (nB - 1) / 2) * (wB + gB);
       const ln = (
-        <Line
+        <SketchLine
           points={[
             [xa, lvY[l] + 35],
             [xb, lvY[l + 1] - 35],

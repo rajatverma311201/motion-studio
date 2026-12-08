@@ -1,6 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, easeInOutCubic, waitFor} from '@motion-canvas/core';
-import {chip, colors, fonts, leave, pop, say} from '@motion-studio/video-kit';
+import {SketchLine, chip, colors, fonts, leave, pop, say} from '@motion-studio/video-kit';
 
 function bigText(text: string, fs: number, y: number, ls = -2, off = 9): Node {
   const t = (fill: string, d: number) =>
@@ -40,7 +40,7 @@ export function* introSection(view: View2D): ThreadGenerator {
   const slow = chip('O(n)', colors.red, {fs: 54, x: -250, y: 285, color: colors.ink, sh: 8}) as Rect;
   const fast = chip('O(log n)', colors.lime, {fs: 54, x: 250, y: 285, sh: 8}) as Rect;
   const arrow = (
-    <Line
+    <SketchLine
       points={[
         [-130, 285],
         [90, 285],

@@ -1,4 +1,4 @@
-import {Line, Rect, Txt} from '@motion-canvas/2d';
+import {Rect, Txt} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, easeOutCubic} from '@motion-canvas/core';
 import {pop} from '../../animation';
 import {borderWidth, boxStyle, colors, fonts, radius} from '../../theme';
@@ -7,6 +7,7 @@ import {label} from '../label';
 import {keyIcon} from './icons';
 
 import {Box} from '../../sketch/box';
+import {SketchLine} from '../../sketch/sketch-line';
 /** Options for {@link hmacMachine}. */
 export interface HmacMachineOptions {
   x: number;
@@ -77,7 +78,7 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
       {label('KEY', key.x, key.y - slotH / 2 - 18, {fs: 18})}
       {label('TAG', tag.x, tag.y - slotH / 2 - 18, {fs: 18})}
       {keyIcon({x: key.x - slotW / 2 + 36, y: key.y, size: 44, color: colors.yellow})}
-      <Line
+      <SketchLine
         points={[
           [msg.x + slotW / 2, msg.y],
           [box.x - box.w / 2, box.y],
@@ -87,7 +88,7 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
         endArrow
         arrowSize={14}
       />
-      <Line
+      <SketchLine
         points={[
           [key.x + slotW / 2, key.y],
           [box.x - box.w / 2, box.y],

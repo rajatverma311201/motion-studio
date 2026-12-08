@@ -1,7 +1,6 @@
 import {Line, Node, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   chipText,
   colors,
   DEMO_CIPHERTEXT_HEX,
@@ -14,8 +13,7 @@ import {
   say,
   slam,
   stamp,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {ENCRYPTION} from '../layout';
 
 // ENCRYPTION — planned 13 s: scramble under a closing lock, the eavesdropper chip, both keys and AUTH FAILED.
@@ -45,7 +43,7 @@ export function* encryptionSection(view: View2D): ThreadGenerator {
     sh: 7,
   }) as Node;
   const arrow = (
-    <Line
+    <SketchLine
       points={[
         [0, -185],
         [0, -340],

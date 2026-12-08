@@ -6,6 +6,7 @@ import {chip} from '../chip';
 import {sequenceLayout} from './sequence-layout';
 
 import {Box} from '../../sketch/box';
+import {SketchLine} from '../../sketch/sketch-line';
 /** One participant in a sequence diagram. */
 export interface SequenceActor {
   id: string;
@@ -72,7 +73,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
   const lifelines = layout.lifelineX.map(
     lifelineX =>
       (
-        <Line
+        <SketchLine
           points={[
             [lifelineX, layout.lifelineTop],
             [lifelineX, layout.lifelineBottom],
@@ -141,7 +142,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
     const rowY = nextRow();
     const color = messageOptions.color ?? actors[toIndex].color;
     const line = (
-      <Line
+      <SketchLine
         x={middle}
         y={rowY}
         points={[

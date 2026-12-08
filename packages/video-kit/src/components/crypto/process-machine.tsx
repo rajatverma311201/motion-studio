@@ -1,4 +1,4 @@
-import {Line, Node, Rect, Txt} from '@motion-canvas/2d';
+import {Node, Rect, Txt} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, easeInOutCubic, easeOutCubic} from '@motion-canvas/core';
 import {pop} from '../../animation';
 import {borderWidth, boxStyle, colors, fonts, radius} from '../../theme';
@@ -6,6 +6,7 @@ import {chip} from '../chip';
 import {label} from '../label';
 
 import {Box} from '../../sketch/box';
+import {SketchLine} from '../../sketch/sketch-line';
 /** One input of a {@link processMachine}. */
 export interface ProcessMachineInput {
   id: string;
@@ -96,7 +97,7 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
       {inputs.map((input, index) => slot(inputX, inputYs[index]))}
       {outputs.map((output, index) => slot(outputX, outputYs[index]))}
       {inputs.map((input, index) => (
-        <Line
+        <SketchLine
           points={[
             [inputX + slotW / 2, inputYs[index]],
             [-boxW / 2, inputYs[index]],
@@ -108,7 +109,7 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
         />
       ))}
       {outputs.map((output, index) => (
-        <Line
+        <SketchLine
           points={[
             [boxW / 2, outputYs[index]],
             [outputX - slotW / 2, outputYs[index]],

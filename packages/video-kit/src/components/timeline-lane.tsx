@@ -1,9 +1,10 @@
-import {Line, Node, Txt} from '@motion-canvas/2d';
+import {Node, Txt} from '@motion-canvas/2d';
 import {boxStyle, radius} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
 import {Box} from '../sketch/box';
+import {SketchLine} from '../sketch/sketch-line';
 /** Options for {@link timelineLane}. */
 export interface TimelineLaneOptions {
   y: number;
@@ -27,7 +28,7 @@ export function timelineLane(options: TimelineLaneOptions): Node {
   const {y, label, color, startX = -730, endX = 880, labelX = -800} = options;
   return (
     <Node>
-      <Line
+      <SketchLine
         points={[
           [startX, y],
           [endX, y],

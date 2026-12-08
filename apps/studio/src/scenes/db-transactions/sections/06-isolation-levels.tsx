@@ -1,6 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, sequence, waitFor} from '@motion-canvas/core';
-import {chip, colors, fonts, leave, pop, say, boxStyle, radius} from '@motion-studio/video-kit';
+import {SketchLine, chip, colors, fonts, leave, pop, say, boxStyle, radius} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 05 ISOLATION LEVELS
@@ -102,7 +102,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
     }),
   );
   const arrow = (
-    <Line
+    <SketchLine
       points={[
         [810, -150],
         [810, 250],

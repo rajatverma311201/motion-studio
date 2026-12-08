@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  CAPTIONS,
+import {SketchLine, CAPTIONS,
   DEMO_MESSAGE,
   boxStyle,
   chip,
@@ -18,8 +17,7 @@ import {
   say,
   seededRandom,
   sequenceDiagram,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {KEY_PAIRS, MESSAGE} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';
@@ -103,7 +101,7 @@ export function* keyPairsSection(view: View2D): ThreadGenerator {
   const alice = recipient('ALICE', KEY_PAIRS.alice.x, KEY_PAIRS.alice.y, colors.lime);
   const eve = recipient('EVE', KEY_PAIRS.eve.x, KEY_PAIRS.eve.y, colors.red);
   const aliceArrow = (
-    <Line
+    <SketchLine
       points={[
         [-300, 20],
         [-560, 120],
@@ -117,7 +115,7 @@ export function* keyPairsSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const eveArrow = (
-    <Line
+    <SketchLine
       points={[
         [300, 20],
         [560, 120],

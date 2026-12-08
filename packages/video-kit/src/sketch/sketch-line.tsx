@@ -1,4 +1,4 @@
-import {Line, computed, type LineProps} from '@motion-canvas/2d';
+import {Line, type LineProps} from '@motion-canvas/2d';
 import {Vector2} from '@motion-canvas/core';
 import {getPolylineProfile} from '@motion-canvas/2d/lib/curves/getPolylineProfile';
 import {getTheme} from '../themes/active-theme';
@@ -48,7 +48,6 @@ export class SketchLine extends Line {
     }
   }
 
-  @computed()
   public override profile() {
     const sketch = getTheme().shape.sketch;
     if (!this.sketched || !sketch) return super.profile();

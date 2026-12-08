@@ -1,6 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, waitFor} from '@motion-canvas/core';
-import {chip, colors, fonts, label, leave, pop, say, shake, statCard, boxStyle, radius} from '@motion-studio/video-kit';
+import {SketchLine, chip, colors, fonts, label, leave, pop, say, shake, statCard, boxStyle, radius} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ COSTS
@@ -40,7 +40,7 @@ export function* costOfIndexesSection(view: View2D): ThreadGenerator {
   const arrows = names.map(
     (_, i) =>
       (
-        <Line
+        <SketchLine
           points={[
             [-390, -60],
             [-190, -250 + i * 100],

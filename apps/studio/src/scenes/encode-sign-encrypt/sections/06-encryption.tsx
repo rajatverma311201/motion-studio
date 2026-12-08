@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, easeInOutCubic, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  CAPTIONS,
+import {SketchLine, CAPTIONS,
   DEMO_AES_IV_HEX,
   DEMO_AES_KEY_HEX,
   DEMO_AUTH_TAG_HEX,
@@ -21,8 +20,7 @@ import {
   shortHex,
   slam,
   stamp,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {ENCRYPTION, MESSAGE} from '../layout';
 
 // 05 ENCRYPTION — planned 80 s: AES-GCM in, the eavesdropper, decryption, the wrong key and the key-sharing question.
@@ -99,7 +97,7 @@ export function* encryptionSection(view: View2D): ThreadGenerator {
       />
       {chip('ALICE', colors.lime, {x: -450, y: 60, fs: 24, sh: 6})}
       {chip('BANK', colors.cyan, {x: 450, y: 60, fs: 24, sh: 6})}
-      <Line
+      <SketchLine
         y={120}
         points={[
           [-450, 0],

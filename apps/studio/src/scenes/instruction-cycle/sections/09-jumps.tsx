@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {
-  COUNTDOWN_PROGRAM,
+import {SketchLine, COUNTDOWN_PROGRAM,
   boxStyle,
   chip,
   chipText,
@@ -14,8 +13,7 @@ import {
   radius,
   revealLines,
   runProgram,
-  say,
-} from '@motion-studio/video-kit';
+  say,} from '@motion-studio/video-kit';
 import {buildMachine} from '../machine';
 
 import {Box} from '@motion-studio/video-kit';
@@ -164,7 +162,7 @@ export function* jumpsSection(view: View2D): ThreadGenerator {
   for (const step of jumpTrace.steps.slice(0, 5)) yield* machine.play(step, 'normal');
   const plus = chip('+1', colors.lime, {fs: 22, x: -245, y: -310}) as Rect;
   const strike = (
-    <Line
+    <SketchLine
       points={[
         [-278, -310],
         [-212, -310],

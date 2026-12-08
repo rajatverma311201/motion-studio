@@ -1,7 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, createRef, waitFor} from '@motion-canvas/core';
-import {
-  boxStyle,
+import {SketchLine, boxStyle,
   colors,
   decodeByte,
   disassemble,
@@ -26,8 +25,7 @@ import {
   type PhaseTracker,
   type RegName,
   type RegisterBox,
-  type ToyProgram,
-} from '@motion-studio/video-kit';
+  type ToyProgram,} from '@motion-studio/video-kit';
 import {
   ALU_POS,
   BANNER,
@@ -214,7 +212,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         fill={colors.pink}
       />
       {decoderLamps.map(decoder => decoder.lamp.node)}
-      <Line
+      <SketchLine
         points={[
           [-100, 96],
           [100, 96],
@@ -239,11 +237,11 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
   signals.SUB.node.x(58);
   signals.SUB.node.y(170);
 
-  const addressTap = createRef<Line>();
-  const dataTap = createRef<Line>();
+  const addressTap = createRef<SketchLine>();
+  const dataTap = createRef<SketchLine>();
   const busesNode = (
     <Node>
-      <Line
+      <SketchLine
         points={[
           [RAILS.addressX, RAILS.addressTop],
           [RAILS.addressX, RAILS.bottom],
@@ -251,7 +249,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         stroke={colors.cyan}
         lineWidth={5}
       />
-      <Line
+      <SketchLine
         points={[
           [RAILS.dataX, RAILS.dataTop],
           [RAILS.dataX, RAILS.bottom],
@@ -259,7 +257,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         stroke={colors.pink}
         lineWidth={5}
       />
-      <Line
+      <SketchLine
         points={[
           [110, -255],
           [RAILS.addressX, -255],
@@ -267,7 +265,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         stroke={colors.cyan}
         lineWidth={4}
       />
-      <Line
+      <SketchLine
         points={[
           [110, -95],
           [RAILS.dataX, -95],
@@ -295,7 +293,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         letterSpacing={1}
         fill={colors.pink}
       />
-      <Line
+      <SketchLine
         ref={addressTap}
         x={RAILS.addressX}
         points={[
@@ -306,7 +304,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         lineWidth={5}
         opacity={0}
       />
-      <Line
+      <SketchLine
         ref={dataTap}
         x={RAILS.dataX}
         points={[
@@ -392,14 +390,14 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
     </Box>
   ) as Rect;
 
-  const opcodeBracket = createRef<Line>();
-  const operandBracket = createRef<Line>();
+  const opcodeBracket = createRef<SketchLine>();
+  const operandBracket = createRef<SketchLine>();
   const opcodeLabel = createRef<Txt>();
   const operandLabel = createRef<Txt>();
   const decodeHint = createRef<Txt>();
   const brackets = (
     <Node>
-      <Line
+      <SketchLine
         ref={opcodeBracket}
         points={[
           [-500, -28],
@@ -409,7 +407,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         lineWidth={5}
         opacity={0}
       />
-      <Line
+      <SketchLine
         ref={operandBracket}
         points={[
           [-370, -28],
@@ -456,9 +454,9 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
     </Node>
   ) as Node;
 
-  const pcMarker = createRef<Line>();
+  const pcMarker = createRef<SketchLine>();
   const marker = (
-    <Line
+    <SketchLine
       ref={pcMarker}
       x={318}
       points={[

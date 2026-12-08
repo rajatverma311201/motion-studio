@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  borderWidth,
+import {SketchLine, borderWidth,
   chip,
   colors,
   DEMO_BASE64,
@@ -15,8 +14,7 @@ import {
   say,
   slam,
   stamp,
-  textMorphCard,
-} from '@motion-studio/video-kit';
+  textMorphCard,} from '@motion-studio/video-kit';
 import {ENCODING} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';
@@ -55,7 +53,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
         fill={colors.mute}
       />
       {keyIcon({x: -120, y: 0, size: 88, color: colors.red})}
-      <Line
+      <SketchLine
         points={[
           [-160, -54],
           [-80, 54],

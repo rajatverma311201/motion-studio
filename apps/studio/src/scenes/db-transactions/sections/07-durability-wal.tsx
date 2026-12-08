@@ -1,6 +1,6 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, sequence, tween, waitFor} from '@motion-canvas/core';
-import {chip, colors, fonts, leave, logRow, pop, say, shake, titledPanel, radius} from '@motion-studio/video-kit';
+import {SketchLine, chip, colors, fonts, leave, logRow, pop, say, shake, titledPanel, radius} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 06 DURABILITY / WAL
@@ -112,7 +112,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
 
   // connection lines
   const lnA = (
-    <Line
+    <SketchLine
       points={[
         [-685, -40],
         [-545, -40],
@@ -125,7 +125,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const lnB = (
-    <Line
+    <SketchLine
       points={[
         [-215, -110],
         [-60, -170],
@@ -138,7 +138,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const lnC = (
-    <Line
+    <SketchLine
       points={[
         [-215, 60],
         [-60, 120],
@@ -151,7 +151,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const lnD = (
-    <Line
+    <SketchLine
       points={[
         [200, -282],
         [200, -345],
@@ -268,7 +268,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
   yield* lightStep(3);
   const rp = packet('REPLAY', colors.lime);
   const rl = (
-    <Line
+    <SketchLine
       points={[
         [200, -54],
         [200, 14],

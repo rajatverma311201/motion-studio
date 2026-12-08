@@ -1,6 +1,6 @@
 import {Circle, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {chip, chipText, colors, fonts, leave, pop, say, boxStyle} from '@motion-studio/video-kit';
+import {SketchLine, chip, chipText, colors, fonts, leave, pop, say, boxStyle} from '@motion-studio/video-kit';
 
 // ================================================================ BINARY SEARCH TREE
 export function* binaryTreesSection(view: View2D): ThreadGenerator {
@@ -20,7 +20,7 @@ export function* binaryTreesSection(view: View2D): ThreadGenerator {
     if (parent !== undefined) {
       const p = nodes.get(parent)!;
       const e = (
-        <Line
+        <SketchLine
           points={[
             [p.x(), p.y() + 30],
             [x, y - 36],

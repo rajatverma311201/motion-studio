@@ -1,7 +1,6 @@
-import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {
-  chip,
+import {SketchLine, chip,
   chipText,
   colors,
   fonts,
@@ -15,8 +14,7 @@ import {
   titledPanel,
   tokenStrip,
   validateClaims,
-  type ClaimCheck,
-} from '@motion-studio/video-kit';
+  type ClaimCheck,} from '@motion-studio/video-kit';
 import {CLAIMS} from '../layout';
 
 const IAT = 1767225600;
@@ -186,7 +184,7 @@ export function* claimsSection(view: View2D): ThreadGenerator {
     />,
   );
   const refreshArrows = [
-    <Line
+    <SketchLine
       points={[
         [-430, -115],
         [-430, -35],
@@ -196,7 +194,7 @@ export function* claimsSection(view: View2D): ThreadGenerator {
       endArrow
       arrowSize={12}
     />,
-    <Line
+    <SketchLine
       points={[
         [-280, 0],
         [-230, 45],
@@ -206,7 +204,7 @@ export function* claimsSection(view: View2D): ThreadGenerator {
       endArrow
       arrowSize={12}
     />,
-    <Line
+    <SketchLine
       points={[
         [150, 60],
         [260, -115],
@@ -216,7 +214,7 @@ export function* claimsSection(view: View2D): ThreadGenerator {
       endArrow
       arrowSize={12}
     />,
-    <Line
+    <SketchLine
       points={[
         [-40, 115],
         [-40, 190],

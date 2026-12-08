@@ -1,4 +1,4 @@
-import {Line, Node, Rect, Txt} from '@motion-canvas/2d';
+import {Node, Rect, Txt} from '@motion-canvas/2d';
 import {borderWidth, boxStyle, radius, tintedSurface} from '../theme/box-style';
 import type {ThreadGenerator} from '@motion-canvas/core';
 import {all} from '@motion-canvas/core';
@@ -6,6 +6,7 @@ import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
 import {Box} from '../sketch/box';
+import {SketchLine} from '../sketch/sketch-line';
 export interface MiniTreeOptions {
   /** horizontal centre of the root and of the middle leaf */
   cx: number;
@@ -45,7 +46,7 @@ export function miniTree({cx, rootText, rows, rootColor, leafColor, rowFontSize}
   const xs = rows.map((_, i) => cx + (i - 1) * (LW + G));
   xs.forEach(lx =>
     node.add(
-      <Line
+      <SketchLine
         points={[
           [cx, rootY + 33],
           [lx, leafY - LH / 2],
