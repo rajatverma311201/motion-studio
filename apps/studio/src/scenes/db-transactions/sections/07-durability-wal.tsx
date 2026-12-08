@@ -1,6 +1,18 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, sequence, tween, waitFor} from '@motion-canvas/core';
-import {SketchLine, chip, colors, fonts, leave, logRow, pop, say, shake, titledPanel, radius} from '@motion-studio/video-kit';
+import {
+  SketchLine,
+  chip,
+  colors,
+  fonts,
+  leave,
+  logRow,
+  pop,
+  say,
+  shake,
+  titledPanel,
+  radius,
+} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 06 DURABILITY / WAL

@@ -91,9 +91,16 @@ function doodleSeed(x: number, y: number): number {
  * @example
  * view.add(squiggle(-300, 300, 90));
  */
-export function squiggle(x1: number, x2: number, y: number, color: string = colors.brand): Doodle {
-  const paths = squiggleUnderline(x1, x2, y, doodleSeed(x1 + x2, y));
-  return new Doodle({paths, stroke: color, widths: [...SQUIGGLE_WIDTHS]});
+export function squiggle(
+  x1: number,
+  x2: number,
+  y: number,
+  color: string = colors.brand,
+  options: {amplitude?: number; wavelength?: number; widths?: [number, number]; strokes?: 1 | 2} = {},
+): Doodle {
+  const {amplitude, wavelength, widths = [...SQUIGGLE_WIDTHS] as [number, number], strokes = 2} = options;
+  const paths = squiggleUnderline(x1, x2, y, doodleSeed(x1 + x2, y), amplitude, wavelength).slice(0, strokes);
+  return new Doodle({paths, stroke: color, widths});
 }
 
 /**

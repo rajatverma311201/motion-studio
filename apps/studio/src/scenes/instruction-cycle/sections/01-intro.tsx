@@ -24,6 +24,7 @@ export function* introSection(view: View2D): ThreadGenerator {
     def =>
       (
         <Box
+          hatch={false}
           x={def.x}
           y={290}
           width={250}

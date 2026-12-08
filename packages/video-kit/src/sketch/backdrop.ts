@@ -132,7 +132,8 @@ export function renderBackdrop(input: BackdropInput): CanvasImageSource {
     paintMottle(context, input, hexToRgb(PAPER_SHADE), 0.0046, 0.0071, 5, backdrop.haze, seed + 11);
     paintMottle(context, input, [255, 255, 255], 0.017, 0.025, 3, backdrop.haze * 0.8, seed + 17);
   } else {
-    paintMottle(context, input, [255, 255, 255], 0.0046, 0.0071, 4, backdrop.haze, seed + 11);
+    // Chalk dust must read as smooth board, not storm clouds: keep the mottle well below the paper's.
+    paintMottle(context, input, [255, 255, 255], 0.0046, 0.0071, 4, backdrop.haze * 0.45, seed + 11);
   }
 
   // 5. Speckle
@@ -193,13 +194,13 @@ function paintGrid(context: Context, input: BackdropInput, paper: boolean): void
       }
     }
   } else {
-    for (let x = width / 2 % gridSize; x <= width; x += gridSize) {
+    for (let x = (width / 2) % gridSize; x <= width; x += gridSize) {
       context.beginPath();
       context.moveTo(x, 0);
       context.lineTo(x, height);
       context.stroke();
     }
-    for (let y = height / 2 % gridSize; y <= height; y += gridSize) {
+    for (let y = (height / 2) % gridSize; y <= height; y += gridSize) {
       context.beginPath();
       context.moveTo(0, y);
       context.lineTo(width, y);

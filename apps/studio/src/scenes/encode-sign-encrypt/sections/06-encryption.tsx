@@ -1,6 +1,8 @@
 import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, easeInOutCubic, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, CAPTIONS,
+import {
+  SketchLine,
+  CAPTIONS,
   DEMO_AES_IV_HEX,
   DEMO_AES_KEY_HEX,
   DEMO_AUTH_TAG_HEX,
@@ -20,7 +22,8 @@ import {SketchLine, CAPTIONS,
   shortHex,
   slam,
   stamp,
-  textMorphCard,} from '@motion-studio/video-kit';
+  textMorphCard,
+} from '@motion-studio/video-kit';
 import {ENCRYPTION, MESSAGE} from '../layout';
 
 // 05 ENCRYPTION — planned 80 s: AES-GCM in, the eavesdropper, decryption, the wrong key and the key-sharing question.

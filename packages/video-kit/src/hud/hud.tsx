@@ -113,8 +113,16 @@ function captionLabelChip(hud: ThemeHud): Rect | null {
     // A small hand-lettered tag with a squiggle under it, instead of a filled chip.
     return (
       <Rect x={-800} y={456} width={92} height={40}>
-        <Txt text={hud.captionLabel} fontFamily={fonts.display} fontWeight={700} fontSize={26} letterSpacing={2} fill={colors.brand} />
-        {squiggle(-34, 34, 20, colors.brand)}
+        <Txt
+          y={-4}
+          text={hud.captionLabel}
+          fontFamily={fonts.display}
+          fontWeight={700}
+          fontSize={26}
+          letterSpacing={2}
+          fill={colors.brand}
+        />
+        {squiggle(-30, 30, 16, colors.brand, {amplitude: 2.5, wavelength: 22, widths: [3, 2], strokes: 1})}
       </Rect>
     ) as Rect;
   }
@@ -188,7 +196,11 @@ export function buildHud(view: View2D, title: string, defs: SectionDef[], option
       );
   }
   view.add(
-    hud.backdrop ? <PaperBackground zIndex={-10} frameWidth={1920} frameHeight={1080} /> : <Node zIndex={-10}>{grid}</Node>,
+    hud.backdrop ? (
+      <PaperBackground zIndex={-10} frameWidth={1920} frameHeight={1080} />
+    ) : (
+      <Node zIndex={-10}>{grid}</Node>
+    ),
   );
 
   const n = defs.length;

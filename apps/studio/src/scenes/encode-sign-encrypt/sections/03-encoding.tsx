@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, BASIC_AUTH_EXAMPLE,
+import {
+  SketchLine,
+  BASIC_AUTH_EXAMPLE,
   CAPTIONS,
   DEMO_BASE64,
   DEMO_HEX,
@@ -21,7 +23,8 @@ import {SketchLine, BASIC_AUTH_EXAMPLE,
   say,
   slam,
   stamp,
-  textMorphCard,} from '@motion-studio/video-kit';
+  textMorphCard,
+} from '@motion-studio/video-kit';
 import {ENCODING, MESSAGE} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';

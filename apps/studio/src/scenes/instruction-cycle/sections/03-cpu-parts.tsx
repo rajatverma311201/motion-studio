@@ -158,6 +158,7 @@ export function* cpuPartsSection(view: View2D): ThreadGenerator {
     const left = -760;
     const bar = (
       <Box
+        hatch={false}
         x={left + item.width / 2}
         y={item.y}
         width={item.width}

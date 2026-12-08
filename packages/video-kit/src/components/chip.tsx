@@ -25,6 +25,7 @@ export interface ChipOptions {
 export function chip(text: string, fill: string, o: ChipOptions = {}): Rect {
   return (
     <Box
+      hatch={false}
       layout
       alignItems="center"
       padding={[6, 16]}

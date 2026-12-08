@@ -1,6 +1,8 @@
 import {Line, Node, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   codePanel,
   colors,
   ES256_JWK,
@@ -14,7 +16,8 @@ import {SketchLine, chip,
   say,
   slam,
   stamp,
-  titledPanel,} from '@motion-studio/video-kit';
+  titledPanel,
+} from '@motion-studio/video-kit';
 import {KEYS} from '../layout';
 import {shortenMiddle} from '../shorten';
 

@@ -20,6 +20,7 @@ export function* introSection(view: View2D): ThreadGenerator {
     (ch, i) =>
       (
         <Box
+          hatch={false}
           x={(i - 1.5) * 150}
           y={330}
           width={118}

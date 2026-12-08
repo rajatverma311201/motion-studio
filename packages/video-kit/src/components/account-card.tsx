@@ -41,8 +41,25 @@ export function accountCard(options: AccountCardOptions): AccountCard {
   const bal = createRef<Txt>();
   const tag = createRef<Rect>();
   const node = (
-    <Box x={x} y={y} width={500} height={190} radius={radius(22)} fill={washedSurface(color)} {...boxStyle(color, 9, 4)}>
-      <Box x={-170} width={100} height={100} radius={radius(20)} fill={color} stroke={colors.ink} lineWidth={4}>
+    <Box
+      x={x}
+      y={y}
+      width={500}
+      height={190}
+      radius={radius(22)}
+      fill={washedSurface(color)}
+      {...boxStyle(color, 9, 4)}
+    >
+      <Box
+        hatch={false}
+        x={-170}
+        width={100}
+        height={100}
+        radius={radius(20)}
+        fill={color}
+        stroke={colors.ink}
+        lineWidth={4}
+      >
         <Txt text={letter} fontFamily={fonts.sans} fontWeight={700} fontSize={66} fill={colors.onAccent} />
       </Box>
       <Txt

@@ -39,7 +39,9 @@ describe('sketchRect', () => {
     const passes = sketchRect(420, 180, 24, {roughness, seed: 11, passes: 2});
     for (const path of passes) {
       for (const point of pathPoints(path)) {
-        expect(distanceToRoundedRect(point.x, point.y, 420, 180, 24)).toBeLessThanOrEqual(roughness * Math.SQRT2 + 1e-6);
+        expect(distanceToRoundedRect(point.x, point.y, 420, 180, 24)).toBeLessThanOrEqual(
+          roughness * Math.SQRT2 + 1e-6,
+        );
       }
     }
   });
@@ -67,7 +69,8 @@ describe('sketchRect', () => {
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const lengthSquared = dx * dx + dy * dy;
-        const t = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared));
+        const t =
+          lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared));
         best = Math.min(best, Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t)));
       }
       return best;
@@ -136,7 +139,13 @@ describe('sketchPolyline', () => {
   });
 
   it('adds vertices on long segments', () => {
-    const [path] = sketchPolyline([{x: 0, y: 0}, {x: 600, y: 0}], {roughness: 1, seed: 1});
+    const [path] = sketchPolyline(
+      [
+        {x: 0, y: 0},
+        {x: 600, y: 0},
+      ],
+      {roughness: 1, seed: 1},
+    );
     expect(pathPoints(path).length).toBeGreaterThanOrEqual(6);
   });
 });

@@ -1,6 +1,8 @@
 import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   chipText,
   colors,
   fonts,
@@ -14,7 +16,8 @@ import {SketchLine, chip,
   titledPanel,
   tokenStrip,
   validateClaims,
-  type ClaimCheck,} from '@motion-studio/video-kit';
+  type ClaimCheck,
+} from '@motion-studio/video-kit';
 import {CLAIMS} from '../layout';
 
 const IAT = 1767225600;

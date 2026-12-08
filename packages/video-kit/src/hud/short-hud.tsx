@@ -59,7 +59,11 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
     }
   }
   view.add(
-    hud.backdrop ? <PaperBackground zIndex={-10} frameWidth={1080} frameHeight={1920} /> : <Node zIndex={-10}>{grid}</Node>,
+    hud.backdrop ? (
+      <PaperBackground zIndex={-10} frameWidth={1080} frameHeight={1920} />
+    ) : (
+      <Node zIndex={-10}>{grid}</Node>
+    ),
   );
 
   hudState.pills = defs.map(
@@ -79,6 +83,7 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
   view.add(
     <Node zIndex={50}>
       <Box
+        hatch={false}
         x={SHORT_TITLE.x}
         y={SHORT_TITLE.y}
         offsetX={-1}

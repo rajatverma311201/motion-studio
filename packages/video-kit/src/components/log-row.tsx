@@ -23,7 +23,16 @@ export interface LogRowOptions {
 export function logRow(options: LogRowOptions): Rect {
   const {text, x, y, width, color} = options;
   return (
-    <Box x={x} y={y} width={width} height={44} radius={radius(10)} fill={washedSurface(color, colors.surf2)} stroke={color} lineWidth={3}>
+    <Box
+      x={x}
+      y={y}
+      width={width}
+      height={44}
+      radius={radius(10)}
+      fill={washedSurface(color, colors.surf2)}
+      stroke={color}
+      lineWidth={3}
+    >
       <Txt text={text} fontFamily={fonts.mono} fontWeight={700} fontSize={19} fill={colors.ink} {...textHalo(color)} />
     </Box>
   ) as Rect;

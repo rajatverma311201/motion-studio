@@ -54,6 +54,7 @@ export function titleBlock(options: TitleBlockOptions): Node {
   if (style === 'pill') {
     return (
       <Box
+        hatch={false}
         y={y}
         layout
         alignItems="center"
@@ -76,6 +77,7 @@ export function titleBlock(options: TitleBlockOptions): Node {
 
   return (
     <Box
+      hatch={false}
       layout
       alignItems="center"
       padding={[14, 64]}
@@ -113,6 +115,7 @@ export function titlePill(options: TitlePillOptions): Rect {
   const {text, fill = 'lime', fontSize = 84} = options;
   return (
     <Box
+      hatch={false}
       layout
       alignItems="center"
       padding={[8, 36]}

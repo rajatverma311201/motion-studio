@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {SketchLine, COUNTDOWN_PROGRAM,
+import {
+  SketchLine,
+  COUNTDOWN_PROGRAM,
   boxStyle,
   chip,
   chipText,
@@ -13,7 +15,8 @@ import {SketchLine, COUNTDOWN_PROGRAM,
   radius,
   revealLines,
   runProgram,
-  say,} from '@motion-studio/video-kit';
+  say,
+} from '@motion-studio/video-kit';
 import {buildMachine} from '../machine';
 
 import {Box} from '@motion-studio/video-kit';

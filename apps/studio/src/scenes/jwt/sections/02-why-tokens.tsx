@@ -1,6 +1,8 @@
 import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, sequence, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, borderWidth,
+import {
+  SketchLine,
+  borderWidth,
   colors,
   compareTable,
   fonts,
@@ -11,7 +13,8 @@ import {SketchLine, borderWidth,
   say,
   sequenceDiagram,
   titledPanel,
-  withAlpha,} from '@motion-studio/video-kit';
+  withAlpha,
+} from '@motion-studio/video-kit';
 import {WHY} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';

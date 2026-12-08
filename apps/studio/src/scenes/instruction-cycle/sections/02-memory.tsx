@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {SketchLine, ADD_PROGRAM,
+import {
+  SketchLine,
+  ADD_PROGRAM,
   boxStyle,
   chip,
   chipText,
@@ -19,7 +21,8 @@ import {SketchLine, ADD_PROGRAM,
   say,
   setCell,
   setRowTint,
-  writeCell,} from '@motion-studio/video-kit';
+  writeCell,
+} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 interface BitStripOptions {

@@ -15,6 +15,7 @@ import {Box} from '../../sketch/box';
 export function valuePacket(text: string, color: string): Rect {
   return (
     <Box
+      hatch={false}
       layout
       alignItems="center"
       padding={[4, 12]}

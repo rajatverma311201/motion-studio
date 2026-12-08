@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, createRef, waitFor} from '@motion-canvas/core';
-import {SketchLine, boxStyle,
+import {
+  SketchLine,
+  boxStyle,
   colors,
   decodeByte,
   disassemble,
@@ -25,7 +27,8 @@ import {SketchLine, boxStyle,
   type PhaseTracker,
   type RegName,
   type RegisterBox,
-  type ToyProgram,} from '@motion-studio/video-kit';
+  type ToyProgram,
+} from '@motion-studio/video-kit';
 import {
   ALU_POS,
   BANNER,

@@ -6,7 +6,13 @@ function theme(id: string, defaultMode: 'dark' | 'light'): ThemeEntry {
   const variant = {
     colors: {bg: '#000000', surf: '#111111', ink: '#FFFFFF', brand: '#C6FF3D', lime: '#C6FF3D'},
     shape: {radiusScale: 1, borderWidthScale: 1, elevation: 'hard' as const, sketch: null},
-    hud: {captionStyle: 'bar' as const, titleStyle: 'slab' as const, gridVisible: true, gridStyle: 'lines' as const, backdrop: null},
+    hud: {
+      captionStyle: 'bar' as const,
+      titleStyle: 'slab' as const,
+      gridVisible: true,
+      gridStyle: 'lines' as const,
+      backdrop: null,
+    },
   };
 
   return {

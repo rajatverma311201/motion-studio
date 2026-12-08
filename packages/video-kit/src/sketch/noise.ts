@@ -76,7 +76,13 @@ export interface Speck {
  * @example
  * const specks = speckPlan('paper', 0.5, 1920, 1080, 7);
  */
-export function speckPlan(kind: 'paper' | 'chalkboard', density: number, width: number, height: number, seed: number): Specks {
+export function speckPlan(
+  kind: 'paper' | 'chalkboard',
+  density: number,
+  width: number,
+  height: number,
+  seed: number,
+): Specks {
   const random = seededRandom(seed);
   const count = Math.round(density * (kind === 'paper' ? 5200 : 9000) * ((width * height) / (1920 * 1080)));
   const list: Speck[] = [];

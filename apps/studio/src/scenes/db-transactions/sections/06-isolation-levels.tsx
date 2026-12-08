@@ -54,6 +54,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
   const levelCells = rows.map(r => {
     const n = (
       <Box
+        hatch={false}
         x={-460}
         y={r.y}
         width={520}

@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {SketchLine, ADD_PROGRAM,
+import {
+  SketchLine,
+  ADD_PROGRAM,
   assemble,
   boxStyle,
   chip,
@@ -20,7 +22,8 @@ import {SketchLine, ADD_PROGRAM,
   toHex,
   valuePacket,
   writeCell,
-  writeRegister,} from '@motion-studio/video-kit';
+  writeRegister,
+} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ 03 LOADING

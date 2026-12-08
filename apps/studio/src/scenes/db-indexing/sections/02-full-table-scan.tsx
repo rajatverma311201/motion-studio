@@ -1,6 +1,8 @@
 import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, sequence, waitFor} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   colors,
   countTo,
   fonts,
@@ -12,7 +14,8 @@ import {SketchLine, chip,
   statCard,
   boxStyle,
   radius,
-  withAlpha,} from '@motion-studio/video-kit';
+  withAlpha,
+} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ FULL TABLE SCAN

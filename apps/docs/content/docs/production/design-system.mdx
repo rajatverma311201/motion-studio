@@ -44,6 +44,26 @@ A theme is one TypeScript file with both variants plus its fonts, shape and HUD 
 
 The full precedence and the render steps are in [Render a video in a look](/docs/production/render-in-a-look).
 
+## Sketch themes
+
+`sketchbook` is a hand-drawn look: wobbly pen outlines drawn twice, thin diagonal hatching over a light wash of the pen colour, bowed arrows with open V heads, a scribble title with a double squiggle underline and a taped note for captions. Light mode is gray ruled notebook paper with a pink margin line; dark mode is a smooth dark chalk board.
+
+```sh
+pnpm studio --theme sketchbook --mode light
+pnpm studio --theme sketchbook --mode dark
+```
+
+Or set `"theme": "sketchbook"` in a lesson's `chapters.json`. Fonts: **Patrick Hand** (text, regular weight only; bold is synthesised), **Kalam** (titles) and **Courier Prime** (labels and code, 0.6 em advance).
+
+What a lesson author needs to know:
+
+- **`Box`, not `Rect`.** Anything with an outline or a themed fill is a `<Box>` (a drop-in `Rect`), so a sketch theme can draw it by hand. `Rect` stays for layout and for shapes that must stay crisp (thin bars, dots, overlays). In every other theme `Box` is exactly a `Rect`.
+- **`SketchLine` for connectors.** `<SketchLine>` takes the same props as `<Line>` (`points`, `start`, `end`, `lineDash`, `endArrow`); in a sketch theme it wobbles and ends in an open V.
+- **`textHalo(accent)`** on a `Txt` that sits on a hatched box keeps the hatch from crossing the letters. It returns nothing in other themes.
+- **Doodles**: `squiggle`, `handCircleNode`, `highlightNode` and `tapeNode` add a double underline, a hand-drawn ring, a marker swipe and a strip of tape. `numberMark` draws a numbered ring.
+- **Determinism.** The wobble is seeded, never `Math.random`, so a frame looks the same every time you render it. A box that animates its size changes shape smoothly.
+- **Fast preview.** `pnpm preview:sketch` draws a static sheet per mode in about two seconds, without Motion Canvas, to `apps/studio/preview/` (git-ignored). Judge shapes and colours there and the paper texture in the studio.
+
 ## Type
 
 | Role                      | Family             | Where                             |

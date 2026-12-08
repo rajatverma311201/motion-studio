@@ -45,6 +45,7 @@ export function phaseTracker(options: PhaseTrackerOptions): PhaseTracker {
     ...item,
     node: (
       <Box
+        hatch={false}
         x={startX + i * (chipW + gap)}
         width={chipW}
         height={52}

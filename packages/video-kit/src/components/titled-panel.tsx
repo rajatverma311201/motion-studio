@@ -23,7 +23,15 @@ export interface TitledPanelOptions {
 export function titledPanel(options: TitledPanelOptions): Rect {
   const {x, y, width, height, title, color} = options;
   return (
-    <Box x={x} y={y} width={width} height={height} radius={radius(22)} fill={washedSurface(color)} {...boxStyle(color, 8, 4)}>
+    <Box
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      radius={radius(22)}
+      fill={washedSurface(color)}
+      {...boxStyle(color, 8, 4)}
+    >
       <Txt
         y={-height / 2 + 30}
         text={title}

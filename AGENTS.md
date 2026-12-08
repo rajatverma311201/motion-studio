@@ -55,6 +55,7 @@ Package names use the scope `@motion-studio/*` (`@motion-studio/studio`, `@motio
 - Console noise such as "Failed to fetch", font errors, or "Connection timeout when updating metadata" is harmless when offline or in a sandbox.
 - Fonts are loaded by injecting a Google Fonts `<link>` (Space Grotesk + JetBrains Mono). Keep this behaviour unchanged unless a prompt says otherwise.
 - Scenes are imported with a `?scene` suffix and projects are listed in `src/projects/<slug>.ts`. The Vite config uses the glob `project: ['./src/projects/*.ts']`.
+- Anything that has an outline or a themed fill is a `<Box>`, not a `<Rect>`, so sketch themes can draw it by hand. `Rect` is for layout and for shapes that must stay crisp. Plain connectors go through `<SketchLine>`. Text inside a box gets `textHalo(accent)`. `pnpm exec node tools/scripts/list-rects.mjs` must report no category A.
 - Studio dev server: `http://localhost:9000`. A project is opened at `/src/projects/<slug>`. A lesson can be started at section N with `#s=N` in the URL (dev only) or with the `startSection` variable (player).
 
 ## 5. Visual identity (must not drift)

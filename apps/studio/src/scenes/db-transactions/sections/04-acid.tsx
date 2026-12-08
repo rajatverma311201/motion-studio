@@ -28,7 +28,16 @@ export function* acidSection(view: View2D): ThreadGenerator {
     ) as Txt;
   const box = (text: string, x: number, y: number, w: number, fill: string, fs = 17) =>
     (
-      <Box x={x} y={y} width={w} height={60} radius={radius(12)} fill={fill} {...boxStyle(colors.ink, 4, 3)}>
+      <Box
+        hatch={false}
+        x={x}
+        y={y}
+        width={w}
+        height={60}
+        radius={radius(12)}
+        fill={fill}
+        {...boxStyle(colors.ink, 4, 3)}
+      >
         <Txt text={text} fontFamily={fonts.mono} fontWeight={700} fontSize={fs} fill={colors.onAccent} />
       </Box>
     ) as Rect;
@@ -146,7 +155,7 @@ export function* acidSection(view: View2D): ThreadGenerator {
       cap: 'Durability: after COMMIT returns, the data is safe on disk, even if the server dies.',
       micro: function* (s) {
         const body = (
-          <Box y={-6} width={110} height={84} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
+          <Box hatch={false} y={-6} width={110} height={84} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
         ) as Rect;
         const bot = (
           <Circle y={36} size={[110, 34]} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
@@ -201,7 +210,16 @@ export function* acidSection(view: View2D): ThreadGenerator {
         fill={colors.surf}
         {...boxStyle(sp.color, 10, 4)}
       >
-        <Box y={-215} width={150} height={150} radius={radius(26)} fill={sp.color} stroke={colors.ink} lineWidth={4}>
+        <Box
+          hatch={false}
+          y={-215}
+          width={150}
+          height={150}
+          radius={radius(26)}
+          fill={sp.color}
+          stroke={colors.ink}
+          lineWidth={4}
+        >
           <Txt text={sp.letter} fontFamily={fonts.sans} fontWeight={700} fontSize={120} fill={colors.onAccent} />
         </Box>
         <Txt

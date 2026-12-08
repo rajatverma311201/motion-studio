@@ -124,7 +124,10 @@ export function sketchRect(width: number, height: number, cornerRadius: number, 
     const anchors = makeAnchors(anchorCount, amplitude, random);
     const startFraction = pass === 0 ? 0 : 0.37 * pass + random() * 0.1;
     const startDistance = (startFraction % 1) * total;
-    const startIndex = Math.max(0, at.findIndex(distance => distance >= startDistance));
+    const startIndex = Math.max(
+      0,
+      at.findIndex(distance => distance >= startDistance),
+    );
     const length = Math.ceil(outline.length * (1 + OVERSHOOT)) + 1;
 
     const points: Vec[] = [];

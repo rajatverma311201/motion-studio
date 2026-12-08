@@ -1,6 +1,8 @@
 import {Line, Node, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, easeInOutCubic, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   codePanel,
   colors,
   focusLine,
@@ -14,7 +16,8 @@ import {SketchLine, chip,
   say,
   slam,
   stamp,
-  tokenStrip,} from '@motion-studio/video-kit';
+  tokenStrip,
+} from '@motion-studio/video-kit';
 import {READABLE} from '../layout';
 
 function jsonLines(source: string): string[] {

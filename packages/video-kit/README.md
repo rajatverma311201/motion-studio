@@ -231,7 +231,7 @@ export default defineLesson({
 
 A theme is a design language; mode is a separate choice (`dark` or `light`). The kit flattens the pair into a `ResolvedTheme` once at scene start, and every helper reads it at call time.
 
-The registry ships seven themes: `neubrutal`, `shadcn`, `notebook`, `tokyo-night`, `terminal-green`, `paper-editorial` and `blueprint`. Every theme has both variants, so the catalogue is fourteen looks. The root README has the id/name/family/default-mode table and the one-line character of each look.
+The registry ships eight themes: `neubrutal`, `shadcn`, `notebook`, `tokyo-night`, `terminal-green`, `paper-editorial`, `blueprint` and `sketchbook`. Every theme has both variants, so the catalogue is sixteen looks. The root README has the id/name/family/default-mode table and the one-line character of each look.
 
 ### Fonts and the 0.6 em rule
 
@@ -288,6 +288,17 @@ const accent = colors.lime; // WRONG: freezes the first theme forever
 ```
 
 The default theme is `neubrutal` in `dark` mode, which reproduces the original look. `themes/golden/neubrutal-dark.json` freezes that palette, font stacks, HUD and shape numbers; `golden.test.ts` fails in milliseconds if any of them drift.
+
+### Sketch themes
+
+A theme becomes hand-drawn by adding `shape.sketch` (a `ThemeSketch`) and, optionally, `hud.backdrop`, `hud.gridStyle`, `captionStyle: 'note'` and `titleStyle: 'scribble'`. Themes without them are untouched.
+
+- `shape.sketch`: `roughness` (px of wobble), `passes` (1 or 2 outline strokes), `seed`, `strokeFrom` (`accent` or `border`), `fill` (`hatch`, `wash`, `both`, `none`), `washAmount`, `hatchGap`, `hatchAlpha`, `dashed`, `highlight`, `highlightAlpha`. `tintedSurface()` / `washedSurface()` return the wash, `boxStyle()` strokes with the accent when `strokeFrom` is `accent`.
+- `hud.backdrop`: `kind` (`paper` or `chalkboard`), `centre`, `edge`, `speckle`, `haze`, `clouds`, `smudges`. `PaperBackground` paints it once into an offscreen canvas and draws one image per frame.
+- **Geometry** lives in `src/sketch/` as pure functions (`sketchRect`, `hatchLines`, `sketchPolyline`, `handCircle`, `squiggleUnderline`, `highlightBand`, `tapeStrip`) over plain `PathData`, tested without a canvas. `Box`, `SketchLine`, `Doodle` and `PaperBackground` are the thin Motion Canvas nodes on top.
+- **Determinism rule.** Every wobble comes from `seededRandom`; nodes take their seed from the theme seed and their creation order (`nextSketchSeed`, reset by `defineLesson`). No `Math.random`.
+- **Continuity rule.** Wobble is a smooth function of the position along the outline, so tweening `width` or `height` moves the outline smoothly; the pattern only re-rolls when the outline grows past a 130 px boundary. Hatch lines are anchored top-left.
+- **`Box` vs `Rect`.** `tools/scripts/list-rects.mjs` sorts every `<Rect>` into A (carries `boxStyle`/`tintedSurface`, must be `Box`), B (outlined by hand), C (fill only) and D (layout); `--convert` rewrites category A and `--fix-imports` adds the `Box` import. Use `hatch={false}` on solid accent fills and on code panels.
 
 ## How to add a component
 

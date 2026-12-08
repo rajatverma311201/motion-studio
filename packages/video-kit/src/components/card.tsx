@@ -10,7 +10,5 @@ import {Box} from '../sketch/box';
  * view.add(card(310, -190, 380, 140, colors.pink));
  */
 export function card(x: number, y: number, w: number, h: number, shadow: string, fill: string = colors.surf): Rect {
-  return (
-    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={fill} {...boxStyle(shadow, 8, 4)} />
-  ) as Rect;
+  return (<Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={fill} {...boxStyle(shadow, 8, 4)} />) as Rect;
 }

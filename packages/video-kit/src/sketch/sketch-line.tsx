@@ -91,9 +91,15 @@ export class SketchLine extends Line {
       const head = (tip: {x: number; y: number}, tangent: {x: number; y: number}): void => {
         const angle = Math.atan2(tangent.y, tangent.x);
         context.beginPath();
-        context.moveTo(tip.x + Math.cos(angle + Math.PI - HEAD_ANGLE) * arm, tip.y + Math.sin(angle + Math.PI - HEAD_ANGLE) * arm);
+        context.moveTo(
+          tip.x + Math.cos(angle + Math.PI - HEAD_ANGLE) * arm,
+          tip.y + Math.sin(angle + Math.PI - HEAD_ANGLE) * arm,
+        );
         context.lineTo(tip.x, tip.y);
-        context.lineTo(tip.x + Math.cos(angle + Math.PI + HEAD_ANGLE) * arm, tip.y + Math.sin(angle + Math.PI + HEAD_ANGLE) * arm);
+        context.lineTo(
+          tip.x + Math.cos(angle + Math.PI + HEAD_ANGLE) * arm,
+          tip.y + Math.sin(angle + Math.PI + HEAD_ANGLE) * arm,
+        );
         context.stroke();
       };
       if (this.heads.end) head(endPoint, endTangent.flipped);

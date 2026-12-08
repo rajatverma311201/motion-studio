@@ -5,7 +5,13 @@ import {describe, expect, it, vi} from 'vitest';
 vi.mock('@motion-canvas/2d', () => ({makeScene2D: vi.fn()}));
 vi.mock('../sketch/box', () => ({Box: vi.fn()}));
 vi.mock('../sketch/paper-background', () => ({PaperBackground: vi.fn()}));
-vi.mock('../sketch/doodles', () => ({squiggle: vi.fn(), tapeNode: vi.fn(), handCircleNode: vi.fn(), highlightNode: vi.fn(), Doodle: vi.fn()}));
+vi.mock('../sketch/doodles', () => ({
+  squiggle: vi.fn(),
+  tapeNode: vi.fn(),
+  handCircleNode: vi.fn(),
+  highlightNode: vi.fn(),
+  Doodle: vi.fn(),
+}));
 
 import {colors} from '../theme';
 import {resolveChapters} from './chapters';

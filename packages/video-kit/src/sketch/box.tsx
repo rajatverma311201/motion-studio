@@ -1,5 +1,5 @@
 import {Rect, initial, signal, type RectProps} from '@motion-canvas/2d';
-import type {SignalValue, SimpleSignal} from '@motion-canvas/core';
+import {Color, type SignalValue, type SimpleSignal} from '@motion-canvas/core';
 import {getTheme} from '../themes/active-theme';
 import {drawPath, type PathData} from './path-data';
 import {hatchLines, sketchRect} from './sketch-geometry';
@@ -28,15 +28,15 @@ export interface BoxProps extends RectProps {
 export class Box extends Rect {
   @initial(0)
   @signal()
-  public declare readonly seed: SimpleSignal<number, this>;
+  declare public readonly seed: SimpleSignal<number, this>;
 
   @initial(false)
   @signal()
-  public declare readonly dashed: SimpleSignal<boolean, this>;
+  declare public readonly dashed: SimpleSignal<boolean, this>;
 
   @initial(true)
   @signal()
-  public declare readonly hatch: SimpleSignal<boolean, this>;
+  declare public readonly hatch: SimpleSignal<boolean, this>;
 
   private cacheKey = '';
   private cachePaths: PathData[] = [];
@@ -70,7 +70,11 @@ export class Box extends Rect {
     const cornerRadius = this.radius().top;
     const key = [width, height, cornerRadius, seed, sketch.roughness, sketch.passes].join('|');
     if (key !== this.cacheKey) {
-      this.cachePaths = sketchRect(width, height, cornerRadius, {roughness: sketch.roughness, seed, passes: sketch.passes});
+      this.cachePaths = sketchRect(width, height, cornerRadius, {
+        roughness: sketch.roughness,
+        seed,
+        passes: sketch.passes,
+      });
       this.cacheKey = key;
     }
     const paths = this.cachePaths;
@@ -90,7 +94,10 @@ export class Box extends Rect {
       context.fill();
     }
 
-    const wantsHatch = sketch.fill === 'hatch' || sketch.fill === 'both';
+    // Hatch needs something to sit on: a transparent fill (stamps, frames) gets none.
+    const fill = this.fill();
+    const transparent = typeof fill === 'string' || fill instanceof Color ? new Color(fill).alpha() === 0 : false;
+    const wantsHatch = (sketch.fill === 'hatch' || sketch.fill === 'both') && !transparent;
     if (wantsHatch && hasStroke && !dashed && this.hatch()) {
       context.save();
       drawPath(context, paths[0]);

@@ -97,14 +97,26 @@ test('writes fonts, shape and hud for every theme variant', async t => {
       }
 
       assert.deepEqual(Object.keys(variant.shape), ['radiusScale', 'borderWidthScale', 'elevation', 'sketch']);
-      assert.ok(variant.shape.sketch === null || typeof variant.shape.sketch.roughness === 'number', `${theme.id}/${mode} sketch is null or a summary`);
+      assert.ok(
+        variant.shape.sketch === null || typeof variant.shape.sketch.roughness === 'number',
+        `${theme.id}/${mode} sketch is null or a summary`,
+      );
       assert.equal(typeof variant.shape.radiusScale, 'number', `${theme.id}/${mode} radiusScale is a number`);
       assert.equal(typeof variant.shape.borderWidthScale, 'number', `${theme.id}/${mode} borderWidthScale is a number`);
       assert.ok(variant.shape.elevation.length > 0, `${theme.id}/${mode} elevation is not empty`);
 
-      assert.deepEqual(Object.keys(variant.hud), ['captionStyle', 'titleStyle', 'gridVisible', 'gridStyle', 'backdrop']);
+      assert.deepEqual(Object.keys(variant.hud), [
+        'captionStyle',
+        'titleStyle',
+        'gridVisible',
+        'gridStyle',
+        'backdrop',
+      ]);
       assert.ok(['lines', 'dots', 'ruled'].includes(variant.hud.gridStyle), `${theme.id}/${mode} gridStyle is known`);
-      assert.ok([null, 'paper', 'chalkboard'].includes(variant.hud.backdrop), `${theme.id}/${mode} backdrop is null or a kind`);
+      assert.ok(
+        [null, 'paper', 'chalkboard'].includes(variant.hud.backdrop),
+        `${theme.id}/${mode} backdrop is null or a kind`,
+      );
       assert.ok(variant.hud.captionStyle.length > 0, `${theme.id}/${mode} captionStyle is not empty`);
       assert.ok(variant.hud.titleStyle.length > 0, `${theme.id}/${mode} titleStyle is not empty`);
       assert.equal(typeof variant.hud.gridVisible, 'boolean', `${theme.id}/${mode} gridVisible is a boolean`);

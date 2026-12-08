@@ -40,7 +40,16 @@ export function statCard(
         fill={colors.mute}
         {...textHalo(color)}
       />
-      <Txt ref={val} y={14} text={start} fontFamily={fonts.mono} fontWeight={700} fontSize={54} fill={colors.ink} {...textHalo(color)} />
+      <Txt
+        ref={val}
+        y={14}
+        text={start}
+        fontFamily={fonts.mono}
+        fontWeight={700}
+        fontSize={54}
+        fill={colors.ink}
+        {...textHalo(color)}
+      />
     </Box>
   ) as Rect;
   return {node, val: val()};

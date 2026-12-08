@@ -109,7 +109,10 @@ export function convertA(source) {
 
 function boxImportFor(file) {
   if (file.startsWith(path.join(ROOT, 'packages/video-kit/src'))) {
-    const rel = path.relative(path.dirname(file), path.join(ROOT, 'packages/video-kit/src/sketch/box')).split(path.sep).join('/');
+    const rel = path
+      .relative(path.dirname(file), path.join(ROOT, 'packages/video-kit/src/sketch/box'))
+      .split(path.sep)
+      .join('/');
     return `import {Box} from '${rel.startsWith('.') ? rel : `./${rel}`}';`;
   }
   return "import {Box} from '@motion-studio/video-kit';";
@@ -157,12 +160,15 @@ async function main() {
       }
       for (const rect of scanRects(source)) {
         counts[rect.category] += 1;
-        if (rect.category === 'A' || rect.category === 'B') lists[rect.category].push(`${path.relative(ROOT, file)}:${rect.line}`);
+        if (rect.category === 'A' || rect.category === 'B')
+          lists[rect.category].push(`${path.relative(ROOT, file)}:${rect.line}`);
       }
     }
   }
   if (convert) return;
-  console.log(`A (boxStyle/tintedSurface): ${counts.A}\nB (stroke/lineWidth only): ${counts.B}\nC (fill only): ${counts.C}\nD (layout): ${counts.D}`);
+  console.log(
+    `A (boxStyle/tintedSurface): ${counts.A}\nB (stroke/lineWidth only): ${counts.B}\nC (fill only): ${counts.C}\nD (layout): ${counts.D}`,
+  );
   for (const key of ['A', 'B']) {
     console.log(`\n${key}:`);
     for (const entry of lists[key]) console.log(`  ${entry}`);

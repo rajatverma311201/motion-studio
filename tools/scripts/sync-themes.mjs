@@ -36,7 +36,11 @@ function variantData(variant) {
       borderWidthScale: variant.shape.borderWidthScale,
       elevation: variant.shape.elevation,
       sketch: variant.shape.sketch
-        ? {roughness: variant.shape.sketch.roughness, passes: variant.shape.sketch.passes, fill: variant.shape.sketch.fill}
+        ? {
+            roughness: variant.shape.sketch.roughness,
+            passes: variant.shape.sketch.passes,
+            fill: variant.shape.sketch.fill,
+          }
         : null,
     },
     hud: {

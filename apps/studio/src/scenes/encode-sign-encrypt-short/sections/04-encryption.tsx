@@ -1,6 +1,8 @@
 import {Line, Node, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   chipText,
   colors,
   DEMO_CIPHERTEXT_HEX,
@@ -13,7 +15,8 @@ import {SketchLine, chip,
   say,
   slam,
   stamp,
-  textMorphCard,} from '@motion-studio/video-kit';
+  textMorphCard,
+} from '@motion-studio/video-kit';
 import {ENCRYPTION} from '../layout';
 
 // ENCRYPTION — planned 13 s: scramble under a closing lock, the eavesdropper chip, both keys and AUTH FAILED.

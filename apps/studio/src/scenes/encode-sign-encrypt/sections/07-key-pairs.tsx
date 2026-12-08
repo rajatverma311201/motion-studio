@@ -1,6 +1,8 @@
 import {Line, Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {SketchLine, CAPTIONS,
+import {
+  SketchLine,
+  CAPTIONS,
   DEMO_MESSAGE,
   boxStyle,
   chip,
@@ -17,7 +19,8 @@ import {SketchLine, CAPTIONS,
   say,
   seededRandom,
   sequenceDiagram,
-  textMorphCard,} from '@motion-studio/video-kit';
+  textMorphCard,
+} from '@motion-studio/video-kit';
 import {KEY_PAIRS, MESSAGE} from '../layout';
 
 import {Box} from '@motion-studio/video-kit';

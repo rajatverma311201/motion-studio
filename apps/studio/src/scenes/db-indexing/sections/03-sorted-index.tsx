@@ -1,6 +1,8 @@
 import {Circle, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, sequence, waitFor} from '@motion-canvas/core';
-import {SketchLine, chip,
+import {
+  SketchLine,
+  chip,
   chipText,
   colors,
   countTo,
@@ -12,7 +14,8 @@ import {SketchLine, chip,
   shake,
   statCard,
   boxStyle,
-  radius,} from '@motion-studio/video-kit';
+  radius,
+} from '@motion-studio/video-kit';
 
 import {Box} from '@motion-studio/video-kit';
 // ================================================================ SORTED INDEX + BINARY SEARCH

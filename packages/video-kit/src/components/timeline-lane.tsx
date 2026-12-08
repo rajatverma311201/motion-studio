@@ -37,7 +37,16 @@ export function timelineLane(options: TimelineLaneOptions): Node {
         lineWidth={4}
         lineDash={[10, 10]}
       />
-      <Box x={labelX} y={y} width={100} height={64} radius={radius(14)} fill={color} {...boxStyle(colors.ink, 5, 3.5)}>
+      <Box
+        hatch={false}
+        x={labelX}
+        y={y}
+        width={100}
+        height={64}
+        radius={radius(14)}
+        fill={color}
+        {...boxStyle(colors.ink, 5, 3.5)}
+      >
         <Txt text={label} fontFamily={fonts.sans} fontWeight={700} fontSize={38} fill={colors.onAccent} />
       </Box>
     </Node>

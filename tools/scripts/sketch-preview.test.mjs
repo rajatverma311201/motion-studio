@@ -15,7 +15,9 @@ function run(body) {
     import {themes, themeIds} from ${JSON.stringify(pathToFileURL(path.join(DIR, '../../packages/video-kit/src/themes/registry.ts')).href)};
     ${body}
   `;
-  const result = spawnSync(process.execPath, ['--import', TSX, '--input-type=module', '-e', script], {encoding: 'utf8'});
+  const result = spawnSync(process.execPath, ['--import', TSX, '--input-type=module', '-e', script], {
+    encoding: 'utf8',
+  });
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
 }

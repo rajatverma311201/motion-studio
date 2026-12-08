@@ -20,7 +20,10 @@ const d = <Rect layout direction="row" />;
 `;
 
 test('classifies by what the whole opening tag carries', () => {
-  assert.deepEqual(scanRects(SAMPLE).map(rect => rect.category), ['A', 'C', 'B', 'C', 'D']);
+  assert.deepEqual(
+    scanRects(SAMPLE).map(rect => rect.category),
+    ['A', 'C', 'B', 'C', 'D'],
+  );
   assert.equal(classify('<Rect {...boxStyle(x)} />'), 'A');
 });
 
