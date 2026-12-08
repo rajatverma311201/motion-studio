@@ -18,6 +18,7 @@ import {
 } from '@motion-studio/video-kit';
 import {buildMachine} from '../machine';
 
+import {Box} from '@motion-studio/video-kit';
 /** Execute-step texts for one instruction, straight from the model. */
 function executeTexts(byte: number, z = false): string[] {
   const base = loadedState(ADD_PROGRAM);
@@ -117,7 +118,7 @@ export function* executeSection(view: View2D): ThreadGenerator {
 
   const tableHeight = 740;
   const table = (
-    <Rect
+    <Box
       x={0}
       y={-20}
       width={1500}
@@ -165,7 +166,7 @@ export function* executeSection(view: View2D): ThreadGenerator {
         fontSize={22}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const tableRows = rows.map((row, i) => {

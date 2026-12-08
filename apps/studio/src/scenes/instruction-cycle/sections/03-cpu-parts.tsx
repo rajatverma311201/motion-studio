@@ -17,6 +17,7 @@ import {
 } from '@motion-studio/video-kit';
 import {buildMachine} from '../machine';
 
+import {Box} from '@motion-studio/video-kit';
 /** Turn an empty register outline into the coloured register it represents. */
 function* activate(box: RegisterBox, hint: string): ThreadGenerator {
   yield* all(
@@ -156,7 +157,7 @@ export function* cpuPartsSection(view: View2D): ThreadGenerator {
   const bars = ladder.map(item => {
     const left = -760;
     const bar = (
-      <Rect
+      <Box
         x={left + item.width / 2}
         y={item.y}
         width={item.width}
@@ -173,7 +174,7 @@ export function* cpuPartsSection(view: View2D): ThreadGenerator {
           letterSpacing={2}
           fill={colors.onAccent}
         />
-      </Rect>
+      </Box>
     ) as Rect;
     const tag = (
       <Txt

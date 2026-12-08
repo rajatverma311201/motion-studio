@@ -26,6 +26,7 @@ import {
 } from '@motion-studio/video-kit';
 import {ENCODING, MESSAGE} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 interface FormCardOptions {
   x: number;
   y: number;
@@ -39,7 +40,7 @@ interface FormCardOptions {
 function formCard(options: FormCardOptions): Rect {
   const {x, y, w, h, title, value, fontSize = 22} = options;
   return (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(18)} fill={colors.surf} {...boxStyle(colors.cyan, 6, 3)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(18)} fill={colors.surf} {...boxStyle(colors.cyan, 6, 3)}>
       <Txt
         y={-34}
         text={title}
@@ -50,7 +51,7 @@ function formCard(options: FormCardOptions): Rect {
         fill={colors.mute}
       />
       <Txt y={18} text={value} fontFamily={fonts.mono} fontSize={fontSize} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 
@@ -67,7 +68,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
     fontSize: 48,
   });
   const keySlot = (
-    <Rect
+    <Box
       x={ENCODING.keySlot.x}
       y={ENCODING.keySlot.y}
       width={ENCODING.keySlot.w}
@@ -97,7 +98,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
         lineWidth={borderWidth(7)}
         lineCap="round"
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const hexCard = formCard({
     x: ENCODING.hex.x,
@@ -152,7 +153,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
     />
   ) as Line;
   const decoded = (
-    <Rect
+    <Box
       x={ENCODING.decoded.x}
       y={ENCODING.decoded.y}
       width={ENCODING.decoded.w}
@@ -171,7 +172,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
         fill={colors.mute}
       />
       <Txt y={18} text={BASIC_AUTH_EXAMPLE.plain} fontFamily={fonts.mono} fontSize={24} fill={colors.lime} />
-    </Rect>
+    </Box>
   ) as Rect;
   const formatStamp = stamp('FORMAT, NOT SECRECY', colors.red, {rot: -4, fs: 40});
   formatStamp.x(ENCODING.stamp.x);

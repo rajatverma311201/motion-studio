@@ -2,6 +2,7 @@ import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, sequence, waitFor} from '@motion-canvas/core';
 import {boxStyle, chip, colors, fonts, leave, phaseTracker, pop, radius, say} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 09 RECAP
 export function* recapSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -16,7 +17,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
   const rows = phases.map(
     (phase, i) =>
       (
-        <Rect
+        <Box
           y={-210 + i * 120}
           width={1300}
           height={88}
@@ -35,7 +36,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
             />
           </Rect>
           <Txt x={-480} offsetX={-1} text={phase.text} fontFamily={fonts.mono} fontSize={24} fill={colors.ink} />
-        </Rect>
+        </Box>
       ) as Rect,
   );
 
@@ -50,7 +51,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
   const regChips = registers.map(
     (reg, i) =>
       (
-        <Rect
+        <Box
           x={(i - 2.5) * 200}
           y={150}
           width={180}
@@ -69,7 +70,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
             fill={reg.color}
           />
           <Txt y={15} text={reg.role} fontFamily={fonts.mono} fontSize={15} fill={colors.mute} />
-        </Rect>
+        </Box>
       ) as Rect,
   );
 

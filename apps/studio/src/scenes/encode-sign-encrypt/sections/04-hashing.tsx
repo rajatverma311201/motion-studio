@@ -27,6 +27,7 @@ import {
 } from '@motion-studio/video-kit';
 import {HASHING, MESSAGE} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 function usedRow(y: number, text: string): Node {
   return (
     <Node y={y}>
@@ -59,7 +60,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
     outputs: [{id: 'digest', label: 'DIGEST'}],
   });
   const fingerprint = (
-    <Rect
+    <Box
       x={HASHING.fingerprint.x}
       y={HASHING.fingerprint.y}
       width={HASHING.fingerprint.w}
@@ -90,7 +91,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
           fill={colors.orange}
         />
       ))}
-    </Rect>
+    </Box>
   ) as Rect;
   const sameChip = chip('SAME INPUT → SAME DIGEST', colors.lime, {
     x: HASHING.fingerprint.x + 330,
@@ -147,7 +148,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
     </Node>
   ) as Node;
   const usedFor = (
-    <Rect
+    <Box
       x={HASHING.usedFor.x}
       y={HASHING.usedFor.y}
       width={HASHING.usedFor.w}
@@ -167,7 +168,7 @@ export function* hashingSection(view: View2D): ThreadGenerator {
       />
       {usedRow(-40, 'checksum of a download')}
       {usedRow(50, 'passwords (slow, salted)')}
-    </Rect>
+    </Box>
   ) as Rect;
   const grid = avalancheGrid({
     x: HASHING.avalanche.x,

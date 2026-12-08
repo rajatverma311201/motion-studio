@@ -16,6 +16,7 @@ import {
 } from '@motion-studio/video-kit';
 import {coin, fmt, moveBal, setTag, totalChip} from '../shared';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 02 BEGIN / COMMIT / ROLLBACK
 export function* beginCommitRollbackSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -32,7 +33,7 @@ export function* beginCommitRollbackSection(view: View2D): ThreadGenerator {
   const total = totalChip(-560, 270);
   total.fill(colors.cyan);
   const box = (
-    <Rect
+    <Box
       x={-560}
       y={-45}
       width={580}

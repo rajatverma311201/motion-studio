@@ -16,6 +16,7 @@ import {
   radius,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ SORTED INDEX + BINARY SEARCH
 export function* sortedIndexSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -26,7 +27,7 @@ export function* sortedIndexSection(view: View2D): ThreadGenerator {
   const xAt = (i: number) => X0 + i * CW;
   const mkCell = (k: number, i: number) =>
     (
-      <Rect
+      <Box
         x={xAt(i)}
         y={Y}
         width={100}
@@ -37,7 +38,7 @@ export function* sortedIndexSection(view: View2D): ThreadGenerator {
       >
         <Txt y={-8} text={String(k)} fontFamily={fonts.mono} fontWeight={700} fontSize={34} fill={colors.ink} />
         <Circle y={26} size={11} fill={colors.orange} />
-      </Rect>
+      </Box>
     ) as Rect;
   const cells = KEYS.map(mkCell);
   const cellTxt = (c: Rect) => c.children()[0] as Txt;
@@ -57,7 +58,7 @@ export function* sortedIndexSection(view: View2D): ThreadGenerator {
   const pages = pagesData.map(
     (rows, i) =>
       (
-        <Rect
+        <Box
           x={-550 + i * 220}
           y={150}
           width={200}
@@ -86,7 +87,7 @@ export function* sortedIndexSection(view: View2D): ThreadGenerator {
               fill={colors.ink}
             />
           ))}
-        </Rect>
+        </Box>
       ) as Rect,
   );
   const ptr = (

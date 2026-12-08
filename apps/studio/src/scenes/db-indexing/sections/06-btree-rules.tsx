@@ -14,6 +14,7 @@ import {
   radius,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ B-TREE RULES
 export function* btreeRulesSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -34,7 +35,7 @@ export function* btreeRulesSection(view: View2D): ThreadGenerator {
   const cards = rules.map(
     ([n, t, col], i) =>
       (
-        <Rect
+        <Box
           x={560}
           y={-250 + i * 100}
           width={700}
@@ -56,7 +57,7 @@ export function* btreeRulesSection(view: View2D): ThreadGenerator {
             fontSize={24}
             fill={colors.ink}
           />
-        </Rect>
+        </Box>
       ) as Rect,
   );
   const lg = indexLegend(-330, 235, false);

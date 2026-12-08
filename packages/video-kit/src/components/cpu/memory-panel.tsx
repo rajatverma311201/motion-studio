@@ -8,6 +8,7 @@ import {withAlpha} from '../../themes/color-utils';
 import {lamp, lampOn, type Lamp} from './lamp';
 import {memoryRowY} from './memory-geometry';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link memoryPanel}. */
 export interface MemoryPanelOptions {
   x: number;
@@ -122,7 +123,7 @@ export function memoryPanel(options: MemoryPanelOptions): MemoryPanel {
   ]).flat();
 
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(18)} fill={colors.surf} {...boxStyle(accent, 8, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(18)} fill={colors.surf} {...boxStyle(accent, 8, 4)}>
       <Txt
         ref={title}
         x={-w / 2 + 24}
@@ -138,7 +139,7 @@ export function memoryPanel(options: MemoryPanelOptions): MemoryPanel {
       {readLamp.node}
       {writeLamp.node}
       {rowNodes}
-    </Rect>
+    </Box>
   ) as Rect;
 
   readLamp.node.x(w / 2 - 190);

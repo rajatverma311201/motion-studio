@@ -1,8 +1,9 @@
-import {Line, Node, Rect, Txt} from '@motion-canvas/2d';
+import {Line, Node, Txt} from '@motion-canvas/2d';
 import {boxStyle, radius} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 /** Options for {@link timelineLane}. */
 export interface TimelineLaneOptions {
   y: number;
@@ -35,9 +36,9 @@ export function timelineLane(options: TimelineLaneOptions): Node {
         lineWidth={4}
         lineDash={[10, 10]}
       />
-      <Rect x={labelX} y={y} width={100} height={64} radius={radius(14)} fill={color} {...boxStyle(colors.ink, 5, 3.5)}>
+      <Box x={labelX} y={y} width={100} height={64} radius={radius(14)} fill={color} {...boxStyle(colors.ink, 5, 3.5)}>
         <Txt text={label} fontFamily={fonts.sans} fontWeight={700} fontSize={38} fill={colors.onAccent} />
-      </Rect>
+      </Box>
     </Node>
   ) as Node;
 }

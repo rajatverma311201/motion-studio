@@ -6,6 +6,7 @@ import {withAlpha} from '../themes/color-utils';
 import type {ThemeHud} from '../themes/theme-types';
 import {pillRow} from './pill-row';
 
+import {Box} from '../sketch/box';
 /** One chapter of a lesson: its HUD label and accent colour. */
 export interface SectionDef {
   name: string;
@@ -80,7 +81,7 @@ function captionBar(hud: ThemeHud): Rect {
   }
 
   return (
-    <Rect y={462} width={1740} height={78} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.brand, 7, 4)} />
+    <Box y={462} width={1740} height={78} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.brand, 7, 4)} />
   ) as Rect;
 }
 

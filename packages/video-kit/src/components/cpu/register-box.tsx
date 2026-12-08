@@ -5,6 +5,7 @@ import {boxStyle, radius, tintedSurface} from '../../theme/box-style';
 import {colors} from '../../theme/colors';
 import {fonts} from '../../theme/fonts';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link registerBox}. */
 export interface RegisterBoxOptions {
   name: string;
@@ -54,7 +55,7 @@ export function registerBox(options: RegisterBoxOptions): RegisterBox {
   const short = h < 100;
   const valueFs = Math.min(short ? 30 : 52, (w - 36) / (Math.max(bits, 1) * 0.6));
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(14)} fill={tintedSurface(color)} {...boxStyle(color, 6, 3.5)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(14)} fill={tintedSurface(color)} {...boxStyle(color, 6, 3.5)}>
       <Rect
         x={-w / 2 + 10}
         y={-h / 2 + 10}
@@ -78,7 +79,7 @@ export function registerBox(options: RegisterBoxOptions): RegisterBox {
         letterSpacing={1}
       />
       <Txt ref={hintRef} y={h / 2 - 18} text={hint} fontFamily={fonts.mono} fontSize={15} fill={colors.mute} />
-    </Rect>
+    </Box>
   ) as Rect;
   return {node, name: nameRef(), bits, color, value: valueRef(), hint: hintRef(), w, h};
 }

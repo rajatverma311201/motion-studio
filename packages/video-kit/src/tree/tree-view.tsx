@@ -8,6 +8,7 @@ import {leavesOf} from './snapshot';
 import {layoutTree, nodeWidth} from './tree-layout';
 import type {Key, Snap, TNode} from './tree-types';
 
+import {Box} from '../sketch/box';
 /**
  * Animated tree renderer. Feed it snapshots (Snap) and it moves, creates and
  * removes node boxes so that splits, merges and new roots animate smoothly.
@@ -149,7 +150,7 @@ export class TreeView {
   private make(n: TNode, p: {x: number; y: number}): Vis {
     const nKeys = createSignal(n.keys.length);
     const bg = (
-      <Rect
+      <Box
         width={() => nodeWidth(nKeys(), this.cw)}
         height={H}
         radius={radius(14)}

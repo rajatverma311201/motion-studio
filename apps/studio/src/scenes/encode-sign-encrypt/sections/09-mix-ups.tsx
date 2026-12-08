@@ -3,6 +3,7 @@ import {all, createRef, waitFor, type ThreadGenerator} from '@motion-canvas/core
 import {CAPTIONS, MYTHS, boxStyle, colors, fonts, leave, pop, radius, readSeconds, say} from '@motion-studio/video-kit';
 import {MIX_UPS} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 interface MythCardOptions {
   x: number;
   y: number;
@@ -31,10 +32,10 @@ function mythCard(options: MythCardOptions): MythCard {
     <Txt x={-w / 2 + 150} y={0} offsetX={-1} text={myth} fontFamily={fonts.mono} fontSize={22} fill={colors.ink} />
   ) as Txt;
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.dim, 5, 3)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.dim, 5, 3)}>
       {tag}
       {body}
-    </Rect>
+    </Box>
   ) as Rect;
 
   function* showTruth(): ThreadGenerator {

@@ -4,6 +4,7 @@ import {createRef} from '@motion-canvas/core';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 export interface StatCard {
   node: Rect;
   val: Txt;
@@ -27,7 +28,7 @@ export function statCard(
 ): StatCard {
   const val = createRef<Txt>();
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
       <Txt
         y={-h / 2 + 30}
         text={title}
@@ -38,7 +39,7 @@ export function statCard(
         fill={colors.mute}
       />
       <Txt ref={val} y={14} text={start} fontFamily={fonts.mono} fontWeight={700} fontSize={54} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
   return {node, val: val()};
 }

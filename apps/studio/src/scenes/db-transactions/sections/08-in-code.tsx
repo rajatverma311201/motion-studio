@@ -15,6 +15,7 @@ import {
   radius,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 07 IN CODE (Quarkus)
 export function* inCodeSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -70,7 +71,7 @@ export function* inCodeSection(view: View2D): ThreadGenerator {
 
   const rule = (y: number, a: string, b: string, tag: string, color: string) => {
     const n = (
-      <Rect x={585} y={y} width={620} height={104} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+      <Box x={585} y={y} width={620} height={104} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
         <Txt
           x={-285}
           y={-20}
@@ -101,7 +102,7 @@ export function* inCodeSection(view: View2D): ThreadGenerator {
             fill={colors.onAccent}
           />
         </Rect>
-      </Rect>
+      </Box>
     ) as Rect;
     n.opacity(0);
     return n;
@@ -116,7 +117,7 @@ export function* inCodeSection(view: View2D): ThreadGenerator {
     colors.lime,
   );
   const tip = (
-    <Rect
+    <Box
       x={585}
       y={225}
       width={620}
@@ -147,7 +148,7 @@ export function* inCodeSection(view: View2D): ThreadGenerator {
         fontSize={24}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   view.add(

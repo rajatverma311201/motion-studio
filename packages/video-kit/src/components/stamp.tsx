@@ -1,6 +1,7 @@
 import {Rect, Txt} from '@motion-canvas/2d';
 import {borderWidth, colors, fonts, radius} from '../theme';
 
+import {Box} from '../sketch/box';
 /** Options for {@link stamp}. */
 export interface StampOptions {
   /** Rotation in degrees. Defaults to -4, like a rubber stamp. */
@@ -22,7 +23,7 @@ export interface StampOptions {
  */
 export function stamp(text: string, color: string, options: StampOptions = {}): Rect {
   return (
-    <Rect
+    <Box
       layout
       alignItems="center"
       padding={[10, 16]}
@@ -32,7 +33,7 @@ export function stamp(text: string, color: string, options: StampOptions = {}): 
       stroke={color}
       lineWidth={borderWidth(6)}
     >
-      <Rect
+      <Box
         layout
         alignItems="center"
         padding={[7, 18]}
@@ -49,7 +50,7 @@ export function stamp(text: string, color: string, options: StampOptions = {}): 
           letterSpacing={2}
           fill={color}
         />
-      </Rect>
-    </Rect>
+      </Box>
+    </Box>
   ) as Rect;
 }

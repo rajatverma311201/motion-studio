@@ -17,6 +17,7 @@ import {
   withAlpha,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ EXPLAIN + GOTCHAS
 export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -29,7 +30,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
     </Node>,
   );
   const sql = (
-    <Rect
+    <Box
       y={-400}
       layout
       alignItems="center"
@@ -45,7 +46,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
         fontSize={24}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const before = codePanel({
     x: -470,
@@ -144,7 +145,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
   const gt = createRef<Txt>();
   const wt = createRef<Txt>();
   const gotcha = (
-    <Rect
+    <Box
       y={-20}
       width={1620}
       height={620}
@@ -163,7 +164,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
         letterSpacing={3}
         fill={colors.orange}
       />
-      <Rect
+      <Box
         y={-120}
         width={1500}
         height={96}
@@ -183,8 +184,8 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
           fontSize={30}
           fill={colors.ink}
         />
-      </Rect>
-      <Rect
+      </Box>
+      <Box
         y={10}
         width={1500}
         height={96}
@@ -204,7 +205,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
           fontSize={30}
           fill={colors.ink}
         />
-      </Rect>
+      </Box>
       <Txt
         ref={wt}
         y={170}
@@ -217,7 +218,7 @@ export function* explainAndGotchasSection(view: View2D): ThreadGenerator {
         fontSize={30}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   stageB.add(gotcha);
   yield* stageB.opacity(1, 0.01);

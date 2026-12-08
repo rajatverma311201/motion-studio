@@ -16,6 +16,7 @@ import {
 } from '@motion-studio/video-kit';
 import {finalSnap} from '../shared';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ B+TREE LOOKUP + RANGE SCAN
 export function* lookupAndRangeScanSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -23,7 +24,7 @@ export function* lookupAndRangeScanSection(view: View2D): ThreadGenerator {
   const tv = new TreeView({x: 0, y: -245, scale: 1.55, plus: true});
   const q = createRef<Txt>();
   const sqlChip = (
-    <Rect
+    <Box
       x={-440}
       y={-400}
       layout
@@ -41,7 +42,7 @@ export function* lookupAndRangeScanSection(view: View2D): ThreadGenerator {
         fontSize={22}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const reads = statCard(-600, 318, 330, 110, 'PAGE READS', colors.orange);
   const rows = statCard(-240, 318, 330, 110, 'ROWS FOUND', colors.lime);

@@ -15,6 +15,7 @@ import {
 } from '@motion-studio/video-kit';
 import {INTRO} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 interface ToolTileOptions {
   x: number;
   y: number;
@@ -26,10 +27,10 @@ interface ToolTileOptions {
 function toolTile(options: ToolTileOptions): Rect {
   const {x, y, label, question, color} = options;
   return (
-    <Rect x={x} y={y} width={400} height={190} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={400} height={190} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
       <Txt y={-34} text={label} fontFamily={fonts.mono} fontWeight={700} fontSize={36} letterSpacing={1} fill={color} />
       <Txt y={36} text={question} fontFamily={fonts.mono} fontSize={22} fill={colors.mute} />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 

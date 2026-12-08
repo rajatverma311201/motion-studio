@@ -4,6 +4,7 @@ import {pop} from '../../animation';
 import {borderWidth, boxStyle, colors, fonts, radius} from '../../theme';
 import {keyIcon, lockIcon} from './icons';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link keyPairCard}. */
 export interface KeyPairCardOptions {
   x: number;
@@ -102,7 +103,7 @@ export function keyPairCard(options: KeyPairCardOptions): KeyPairCard {
   ) as Node;
 
   const node = (
-    <Rect x={x} y={y} width={CARD_W} height={CARD_H} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 9, 4)}>
+    <Box x={x} y={y} width={CARD_W} height={CARD_H} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 9, 4)}>
       <Txt
         y={-CARD_H / 2 + 38}
         text={`${owner} KEY PAIR`}
@@ -124,7 +125,7 @@ export function keyPairCard(options: KeyPairCardOptions): KeyPairCard {
       />
       {publicKey}
       {privateKey}
-    </Rect>
+    </Box>
   ) as Rect;
 
   function* showPublic(): ThreadGenerator {

@@ -23,6 +23,7 @@ import {
 } from '@motion-studio/video-kit';
 import {ANATOMY} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 function jsonLines(source: string): string[] {
   return JSON.stringify(JSON.parse(source), null, 2).split('\n');
 }
@@ -154,7 +155,7 @@ export function* anatomySection(view: View2D): ThreadGenerator {
   ) as Node;
 
   const signatureBlock = (
-    <Rect
+    <Box
       x={ANATOMY.signatureBlock.x}
       y={ANATOMY.signatureBlock.y}
       width={ANATOMY.signatureBlock.w}
@@ -165,7 +166,7 @@ export function* anatomySection(view: View2D): ThreadGenerator {
       opacity={0}
     >
       <Txt text={JWT_SIGNATURE} fontFamily={fonts.mono} fontWeight={700} fontSize={26} fill={colors.lime} />
-    </Rect>
+    </Box>
   ) as Rect;
   const formula = chip('HMAC-SHA256(secret, header.payload)', colors.surf2, {
     x: ANATOMY.formula.x,

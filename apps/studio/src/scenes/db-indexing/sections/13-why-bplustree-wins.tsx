@@ -2,6 +2,7 @@ import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, pop, say, boxStyle, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ WHY B+TREE
 export function* whyBplustreeWinsSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -37,7 +38,7 @@ export function* whyBplustreeWinsSection(view: View2D): ThreadGenerator {
   rowsData.forEach(([name, a, b, why], i) => {
     const y = -210 + i * 112;
     const r = (
-      <Rect
+      <Box
         y={y}
         width={1700}
         height={92}
@@ -59,7 +60,7 @@ export function* whyBplustreeWinsSection(view: View2D): ThreadGenerator {
         <Txt x={-170} text={a} fontFamily={fonts.sans} fontWeight={600} fontSize={25} fill={colors.ink} />
         <Txt x={250} text={b} fontFamily={fonts.sans} fontWeight={700} fontSize={25} fill={colors.lime} />
         <Txt x={640} text={why} fontFamily={fonts.sans} fontWeight={600} fontSize={22} fill={colors.yellow} />
-      </Rect>
+      </Box>
     ) as Rect;
     table.push(r);
   });

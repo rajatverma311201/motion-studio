@@ -22,6 +22,7 @@ import {
 } from '@motion-studio/video-kit';
 import {KEY_PAIRS, MESSAGE} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 function illustrativeHex(seed: number, length: number): string {
   const random = seededRandom(seed);
   const digits = '0123456789abcdef';
@@ -33,9 +34,9 @@ function illustrativeHex(seed: number, length: number): string {
 function recipient(label: string, x: number, y: number, color: string): Node {
   return (
     <Node x={x} y={y}>
-      <Rect width={260} height={90} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 6, 3)}>
+      <Box width={260} height={90} radius={radius(20)} fill={colors.surf} {...boxStyle(color, 6, 3)}>
         <Txt text={label} fontFamily={fonts.mono} fontWeight={700} fontSize={26} letterSpacing={2} fill={color} />
-      </Rect>
+      </Box>
     </Node>
   ) as Node;
 }
@@ -53,7 +54,7 @@ interface RoleCardOptions {
 function roleCard(options: RoleCardOptions): Rect {
   const {x, y, owner, role, hint, color, locked} = options;
   return (
-    <Rect x={x} y={y} width={480} height={240} radius={radius(24)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={480} height={240} radius={radius(24)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
       <Txt y={-84} text={owner} fontFamily={fonts.mono} fontWeight={700} fontSize={22} letterSpacing={2} fill={color} />
       {keyIcon({x: -130, y: 0, size: 68, color})}
       {locked ? lockIcon({x: -42, y: 0, size: 56, color: colors.red, open: false}).node : null}
@@ -77,7 +78,7 @@ function roleCard(options: RoleCardOptions): Rect {
         fontSize={15}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 

@@ -19,6 +19,7 @@ import {
 } from '@motion-studio/video-kit';
 import {ENCODING} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 // ENCODING — planned 11 s: morph to Base64 (1.1), hold, morph back with the key slot and the stamp.
 export function* encodingSection(view: View2D): ThreadGenerator {
   const caption1 = 'Encoding changes the format, not the secrecy.';
@@ -33,7 +34,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
     fontSize: 64,
   });
   const keySlot = (
-    <Rect
+    <Box
       x={ENCODING.keySlot.x}
       y={ENCODING.keySlot.y}
       width={ENCODING.keySlot.w}
@@ -63,7 +64,7 @@ export function* encodingSection(view: View2D): ThreadGenerator {
         lineWidth={borderWidth(7)}
         lineCap="round"
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const noKey = chip('NO KEY', colors.red, {x: ENCODING.noKey.x, y: ENCODING.noKey.y, fs: 40, sh: 8}) as Node;
   const undo = stamp('ANYONE CAN UNDO THIS', colors.red, {rot: -5, fs: 46});

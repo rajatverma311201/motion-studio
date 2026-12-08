@@ -2,6 +2,7 @@ import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeInOutCubic, sequence, tween, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, logRow, pop, say, shake, titledPanel, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 06 DURABILITY / WAL
 export function* durabilityWalSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -79,7 +80,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
   ];
   const list = stepDefs.map(([n, t], i) => {
     const r = (
-      <Rect
+      <Box
         x={740}
         y={-190 + i * 82}
         width={330}
@@ -93,7 +94,7 @@ export function* durabilityWalSection(view: View2D): ThreadGenerator {
           <Txt text={n} fontFamily={fonts.mono} fontWeight={700} fontSize={22} fill={colors.ink} />
         </Rect>
         <Txt x={-104} offsetX={-1} text={t} fontFamily={fonts.mono} fontWeight={700} fontSize={16} fill={colors.mute} />
-      </Rect>
+      </Box>
     ) as Rect;
     r.opacity(0);
     return r;

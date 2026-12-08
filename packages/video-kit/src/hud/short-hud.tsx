@@ -4,6 +4,7 @@ import {getTheme} from '../themes/active-theme';
 import {hudState, type SectionDef} from './hud';
 import {SHORT_CAPTION, SHORT_PROGRESS, SHORT_TITLE, progressSegments} from './short-layout';
 
+import {Box} from '../sketch/box';
 /**
  * Build the portrait HUD for a Short: a chapter progress bar, a title chip and
  * the two-line caption zone. It fills the same `hudState` refs as the landscape
@@ -74,7 +75,7 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
 
   view.add(
     <Node zIndex={50}>
-      <Rect
+      <Box
         x={SHORT_TITLE.x}
         y={SHORT_TITLE.y}
         offsetX={-1}
@@ -93,7 +94,7 @@ export function buildShortHud(view: View2D, title: string, defs: SectionDef[]): 
           letterSpacing={2}
           fill={colors.onBrand}
         />
-      </Rect>
+      </Box>
       <Rect
         x={SHORT_PROGRESS.x}
         y={SHORT_PROGRESS.y}

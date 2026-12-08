@@ -18,6 +18,7 @@ import {
 } from '@motion-studio/video-kit';
 import {buildMachine} from '../machine';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 08 JUMPS
 export function* jumpsSection(view: View2D): ThreadGenerator {
   // ---- Act A: the loop in source and machine code -------------------------
@@ -33,7 +34,7 @@ export function* jumpsSection(view: View2D): ThreadGenerator {
   });
   const mapHeight = 430;
   const mapPanel = (
-    <Rect
+    <Box
       x={300}
       y={-40}
       width={700}
@@ -64,7 +65,7 @@ export function* jumpsSection(view: View2D): ThreadGenerator {
         letterSpacing={2}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const mapRows = COUNTDOWN_PROGRAM.code.map((mnemonic, i) => {
     const row = (

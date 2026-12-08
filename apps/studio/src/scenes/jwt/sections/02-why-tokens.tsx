@@ -16,6 +16,7 @@ import {
 } from '@motion-studio/video-kit';
 import {WHY} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 // 01 WHY TOKENS — planned 55 s: forgetting server, session store, token, table.
 export function* whyTokensSection(view: View2D): ThreadGenerator {
   const captions = [
@@ -39,7 +40,7 @@ export function* whyTokensSection(view: View2D): ThreadGenerator {
   });
 
   const cloud = (
-    <Rect
+    <Box
       x={WHY.cloud.x}
       y={WHY.cloud.y}
       width={WHY.cloud.w}
@@ -52,7 +53,7 @@ export function* whyTokensSection(view: View2D): ThreadGenerator {
       opacity={0}
     >
       <Txt text="NO MEMORY" fontFamily={fonts.mono} fontWeight={700} fontSize={24} fill={colors.red} />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const store = titledPanel({

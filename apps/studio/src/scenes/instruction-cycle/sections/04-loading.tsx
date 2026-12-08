@@ -24,6 +24,7 @@ import {
   writeRegister,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 03 LOADING
 export function* loadingSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -46,7 +47,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
   const diskX = -620;
   const diskY = -60;
   const disk = (
-    <Rect
+    <Box
       x={diskX}
       y={diskY}
       width={520}
@@ -66,7 +67,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
         letterSpacing={3}
         fill={colors.yellow}
       />
-      <Rect
+      <Box
         x={0}
         y={15}
         width={480}
@@ -96,8 +97,8 @@ export function* loadingSection(view: View2D): ThreadGenerator {
           letterSpacing={1}
           fill={colors.mute}
         />
-      </Rect>
-    </Rect>
+      </Box>
+    </Box>
   ) as Rect;
   root().add(disk);
 
@@ -167,7 +168,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
 
   // ---- the CPU cannot run it from disk ------------------------------------
   const cpuIcon = (
-    <Rect
+    <Box
       x={-770}
       y={275}
       width={170}
@@ -178,7 +179,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
       lineWidth={3}
     >
       <Txt text="CPU" fontFamily={fonts.mono} fontWeight={700} fontSize={26} letterSpacing={2} fill={colors.mute} />
-    </Rect>
+    </Box>
   ) as Rect;
   const crossA = (
     <Line
@@ -215,7 +216,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
   runChip.opacity(0);
   root().add(runChip);
   const loader = (
-    <Rect
+    <Box
       x={-200}
       y={-150}
       width={280}
@@ -234,7 +235,7 @@ export function* loadingSection(view: View2D): ThreadGenerator {
         fill={colors.yellow}
       />
       <Txt y={22} text="copy · place · set PC" fontFamily={fonts.mono} fontSize={14} fill={colors.mute} />
-    </Rect>
+    </Box>
   ) as Rect;
   loader.opacity(0);
   root().add(loader);

@@ -2,6 +2,7 @@ import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, pop, say, boxStyle, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ RECAP
 export function* recapSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -16,7 +17,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
   const cards = items.map(
     ([h, t, col], i) =>
       (
-        <Rect
+        <Box
           x={-590 + (i % 3) * 590}
           y={-150 + Math.floor(i / 3) * 250}
           width={560}
@@ -38,7 +39,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
             fontSize={26}
             fill={colors.ink}
           />
-        </Rect>
+        </Box>
       ) as Rect,
   );
   const title = chip('RECAP', colors.lime, {y: -370, fs: 40, sh: 8, rot: -2}) as Rect;

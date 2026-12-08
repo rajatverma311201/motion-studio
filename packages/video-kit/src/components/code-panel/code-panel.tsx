@@ -3,6 +3,7 @@ import {borderWidth, boxStyle, colors, fonts, radius, withAlpha} from '../../the
 import type {CodeLanguage} from './languages';
 import {tokenize} from './tokenizer';
 
+import {Box} from '../../sketch/box';
 /** Distance between two code lines inside a panel. */
 export const LINE_HEIGHT = 38;
 
@@ -71,7 +72,7 @@ export function codePanel(options: CodePanelOptions): CodePanel {
     ) as Node;
   });
   const node = (
-    <Rect
+    <Box
       x={options.x}
       y={options.y}
       width={options.w}
@@ -103,7 +104,7 @@ export function codePanel(options: CodePanelOptions): CodePanel {
       />
       {hl}
       {lines}
-    </Rect>
+    </Box>
   ) as Rect;
   return {node, hl, lines, lineY};
 }

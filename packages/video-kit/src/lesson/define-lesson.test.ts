@@ -3,6 +3,8 @@ import {describe, expect, it, vi} from 'vitest';
 // define-lesson.ts imports makeScene2D for its runtime factory; the pure helper
 // under test must not pull the browser-only 2D package into Node.
 vi.mock('@motion-canvas/2d', () => ({makeScene2D: vi.fn()}));
+vi.mock('../sketch/box', () => ({Box: vi.fn()}));
+vi.mock('../sketch/paper-background', () => ({PaperBackground: vi.fn()}));
 
 import {colors} from '../theme';
 import {resolveChapters} from './chapters';

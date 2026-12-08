@@ -14,6 +14,7 @@ import {
   withAlpha,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 04 ISOLATION ANOMALIES
 interface Ev {
   lane: 1 | 2;
@@ -162,7 +163,7 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
   const tabs = ANOMS.map(
     (a, i) =>
       (
-        <Rect
+        <Box
           x={(i - 1) * 460}
           y={-380}
           width={440}
@@ -183,13 +184,13 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
             letterSpacing={1}
             fill={colors.mute}
           />
-        </Rect>
+        </Box>
       ) as Rect,
   );
   // lanes
   const lanes = [1, 2].map(l => timelineLane({y: LY[l], label: `T${l}`, color: l === 1 ? colors.pink : colors.cyan}));
   const dbLabel = (
-    <Rect
+    <Box
       x={-800}
       y={DBY}
       width={100}
@@ -199,7 +200,7 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
       {...boxStyle(colors.ink, 5, 3.5)}
     >
       <Txt text="DB" fontFamily={fonts.sans} fontWeight={700} fontSize={34} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
   const timeLbl = (
     <Txt
@@ -264,7 +265,7 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
       const ev = an.evs[e];
       const col = ev.lane === 1 ? colors.pink : colors.cyan;
       const card = (
-        <Rect
+        <Box
           x={SX[e]}
           y={LY[ev.lane]}
           width={400}
@@ -275,11 +276,11 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
         >
           <Txt y={-18} text={ev.a} fontFamily={fonts.mono} fontWeight={700} fontSize={22} fill={colors.ink} />
           <Txt y={20} text={ev.b} fontFamily={fonts.mono} fontSize={18} fill={colors.mute} />
-        </Rect>
+        </Box>
       ) as Rect;
       card.opacity(0);
       const dbBox = (
-        <Rect
+        <Box
           x={SX[e]}
           y={DBY}
           width={330}
@@ -291,7 +292,7 @@ export function* isolationAnomaliesSection(view: View2D): ThreadGenerator {
         >
           <Txt y={-14} text={ev.db} fontFamily={fonts.mono} fontWeight={700} fontSize={36} fill={ev.dbColor} />
           <Txt y={24} text={ev.dbNote} fontFamily={fonts.mono} fontSize={18} fill={colors.mute} />
-        </Rect>
+        </Box>
       ) as Rect;
       dbBox.opacity(0);
       const kids: Node[] = [card, dbBox];

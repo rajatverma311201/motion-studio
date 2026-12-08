@@ -4,6 +4,7 @@ import {boxStyle, radius} from '../../theme/box-style';
 import {colors} from '../../theme/colors';
 import {fonts} from '../../theme/fonts';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link lamp}. */
 export interface LampOptions {
   label: string;
@@ -32,7 +33,7 @@ export function lamp(options: LampOptions): Lamp {
   const {label, color, w = 200} = options;
   const text = createRef<Txt>();
   const node = (
-    <Rect width={w} height={34} radius={radius(8)} fill={colors.surf2} {...boxStyle(color, 3, 2.5)}>
+    <Box width={w} height={34} radius={radius(8)} fill={colors.surf2} {...boxStyle(color, 3, 2.5)}>
       <Txt
         ref={text}
         text={label}
@@ -42,7 +43,7 @@ export function lamp(options: LampOptions): Lamp {
         letterSpacing={1}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const setNow = (on: boolean): void => {

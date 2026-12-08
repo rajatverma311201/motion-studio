@@ -2,6 +2,7 @@ import {Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, easeOutCubic, sequence, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, pop, say, stackedTitle, boxStyle, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 00 INTRO
 export function* introSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -18,7 +19,7 @@ export function* introSection(view: View2D): ThreadGenerator {
   const tiles = 'ACID'.split('').map(
     (ch, i) =>
       (
-        <Rect
+        <Box
           x={(i - 1.5) * 150}
           y={330}
           width={118}
@@ -28,7 +29,7 @@ export function* introSection(view: View2D): ThreadGenerator {
           {...boxStyle(colors.ink, 7, 4)}
         >
           <Txt text={ch} fontFamily={fonts.sans} fontWeight={700} fontSize={84} fill={colors.onAccent} />
-        </Rect>
+        </Box>
       ) as Rect,
   );
   l1.x(-1400);

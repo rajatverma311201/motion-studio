@@ -27,6 +27,7 @@ import {
 } from '@motion-studio/video-kit';
 import {MESSAGE, SIGNING} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 interface KeySideOptions {
   x: number;
   y: number;
@@ -40,7 +41,7 @@ interface KeySideOptions {
 function keySide(options: KeySideOptions): Rect {
   const {x, y, owner, role, hint, color, locked} = options;
   return (
-    <Rect x={x} y={y} width={560} height={300} radius={radius(24)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={560} height={300} radius={radius(24)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
       <Txt
         y={-110}
         text={`${owner} KEY`}
@@ -72,13 +73,13 @@ function keySide(options: KeySideOptions): Rect {
         fontSize={16}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 
 function signatureCard(): Rect {
   return (
-    <Rect
+    <Box
       x={SIGNING.signature.x}
       y={SIGNING.signature.y}
       width={SIGNING.signature.w}
@@ -116,7 +117,7 @@ function signatureCard(): Rect {
         fontSize={15}
         fill={colors.yellow}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 

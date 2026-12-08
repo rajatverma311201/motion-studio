@@ -4,6 +4,7 @@ import {boxStyle, radius} from '../../theme/box-style';
 import {colors} from '../../theme/colors';
 import {fonts} from '../../theme/fonts';
 
+import {Box} from '../../sketch/box';
 /**
  * A small value chip that can fly between two parts.
  *
@@ -13,7 +14,7 @@ import {fonts} from '../../theme/fonts';
  */
 export function valuePacket(text: string, color: string): Rect {
   return (
-    <Rect
+    <Box
       layout
       alignItems="center"
       padding={[4, 12]}
@@ -29,7 +30,7 @@ export function valuePacket(text: string, color: string): Rect {
         letterSpacing={1}
         fill={colors.onAccent}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 

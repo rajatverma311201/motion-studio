@@ -3,6 +3,7 @@ import {all, createRef, delay, waitFor, type ThreadGenerator} from '@motion-canv
 import {boxStyle, chip, colors, fonts, leave, pop, radius, readSeconds, say} from '@motion-studio/video-kit';
 import {RECAP} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 const ITEMS = [
   ['01', 'STRUCTURE', 'header . payload . signature', colors.pink],
   ['02', 'ENCODED', 'not encrypted, anyone can read', colors.yellow],
@@ -25,7 +26,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
   const rows = ITEMS.map(([number, title, detail, color], index) => {
     const position = positions[index];
     const row = (
-      <Rect
+      <Box
         y={position.y}
         width={position.w}
         height={position.h}
@@ -48,7 +49,7 @@ export function* recapSection(view: View2D): ThreadGenerator {
           fill={colors.ink}
         />
         <Txt x={-260} offsetX={-1} text={detail} fontFamily={fonts.mono} fontSize={22} fill={colors.mute} />
-      </Rect>
+      </Box>
     ) as Rect;
     return row;
   });

@@ -5,6 +5,7 @@ import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 import {formatNumber} from '../theme/format';
 
+import {Box} from '../sketch/box';
 /** Options for {@link accountCard}. */
 export interface AccountCardOptions {
   name: string;
@@ -39,10 +40,10 @@ export function accountCard(options: AccountCardOptions): AccountCard {
   const bal = createRef<Txt>();
   const tag = createRef<Rect>();
   const node = (
-    <Rect x={x} y={y} width={500} height={190} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 9, 4)}>
-      <Rect x={-170} width={100} height={100} radius={radius(20)} fill={color} stroke={colors.ink} lineWidth={4}>
+    <Box x={x} y={y} width={500} height={190} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 9, 4)}>
+      <Box x={-170} width={100} height={100} radius={radius(20)} fill={color} stroke={colors.ink} lineWidth={4}>
         <Txt text={letter} fontFamily={fonts.sans} fontWeight={700} fontSize={66} fill={colors.onAccent} />
-      </Rect>
+      </Box>
       <Txt
         x={-100}
         y={-52}
@@ -85,7 +86,7 @@ export function accountCard(options: AccountCardOptions): AccountCard {
           fill={colors.onAccent}
         />
       </Rect>
-    </Rect>
+    </Box>
   ) as Rect;
   return {node, bal: bal(), tag: tag(), value};
 }

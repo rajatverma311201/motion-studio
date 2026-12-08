@@ -6,6 +6,7 @@ import {chip} from '../chip';
 import {label} from '../label';
 import {keyIcon} from './icons';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link hmacMachine}. */
 export interface HmacMachineOptions {
   x: number;
@@ -54,7 +55,7 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
 
   const slot = (at: {x: number; y: number}, width = slotW): Rect =>
     (
-      <Rect
+      <Box
         x={at.x}
         y={at.y}
         width={width}
@@ -68,7 +69,7 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
     ) as Rect;
 
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(28)} fill={colors.surf} {...boxStyle(colors.yellow, 12, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(28)} fill={colors.surf} {...boxStyle(colors.yellow, 12, 4)}>
       {slot(msg)}
       {slot(key)}
       {slot(tag, w * 0.8)}
@@ -96,7 +97,7 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
         endArrow
         arrowSize={14}
       />
-      <Rect
+      <Box
         ref={boxRef}
         x={box.x}
         y={box.y}
@@ -115,8 +116,8 @@ export function hmacMachine(options: HmacMachineOptions): HmacMachine {
           letterSpacing={1}
           fill={colors.yellow}
         />
-      </Rect>
-    </Rect>
+      </Box>
+    </Box>
   ) as Rect;
 
   let transients: Rect[] = [];

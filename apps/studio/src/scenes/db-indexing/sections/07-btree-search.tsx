@@ -14,6 +14,7 @@ import {
 } from '@motion-studio/video-kit';
 import {finalSnap} from '../shared';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ B-TREE SEARCH
 export function* btreeSearchSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -22,7 +23,7 @@ export function* btreeSearchSection(view: View2D): ThreadGenerator {
   const q = createRef<Txt>();
   const reads = createRef<Txt>();
   const sqlChip = (
-    <Rect
+    <Box
       x={-560}
       y={-400}
       layout
@@ -40,10 +41,10 @@ export function* btreeSearchSection(view: View2D): ThreadGenerator {
         fontSize={22}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const readBox = (
-    <Rect
+    <Box
       x={-560}
       y={290}
       width={380}
@@ -62,7 +63,7 @@ export function* btreeSearchSection(view: View2D): ThreadGenerator {
         fill={colors.mute}
       />
       <Txt ref={reads} y={16} text="0" fontFamily={fonts.mono} fontWeight={700} fontSize={56} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
   const lg = indexLegend(250, 330, false);
   view.add(

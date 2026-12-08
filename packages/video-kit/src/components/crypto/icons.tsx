@@ -2,6 +2,7 @@ import {Circle, Line, Node, Rect} from '@motion-canvas/2d';
 import {ThreadGenerator, easeInOutCubic} from '@motion-canvas/core';
 import {borderWidth, colors, radius, tintedSurface} from '../../theme';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link keyIcon}. */
 export interface KeyIconOptions {
   x: number;
@@ -84,7 +85,7 @@ export function lockIcon(options: LockIconOptions): LockIcon {
   const node = (
     <Node x={x} y={y}>
       {shackle}
-      <Rect
+      <Box
         y={bodyH * 0.12}
         width={bodyW}
         height={bodyH}

@@ -5,6 +5,7 @@ import {boxStyle, radius} from '../../theme/box-style';
 import {colors} from '../../theme/colors';
 import {fonts} from '../../theme/fonts';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link phaseTracker}. */
 export interface PhaseTrackerOptions {
   x: number;
@@ -43,7 +44,7 @@ export function phaseTracker(options: PhaseTrackerOptions): PhaseTracker {
   const chips = PHASE_LABELS.map((item, i) => ({
     ...item,
     node: (
-      <Rect
+      <Box
         x={startX + i * (chipW + gap)}
         width={chipW}
         height={52}
@@ -59,7 +60,7 @@ export function phaseTracker(options: PhaseTrackerOptions): PhaseTracker {
           letterSpacing={2}
           fill={colors.onAccent}
         />
-      </Rect>
+      </Box>
     ) as Rect,
   }));
 

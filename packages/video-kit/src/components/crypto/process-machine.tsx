@@ -5,6 +5,7 @@ import {borderWidth, boxStyle, colors, fonts, radius} from '../../theme';
 import {chip} from '../chip';
 import {label} from '../label';
 
+import {Box} from '../../sketch/box';
 /** One input of a {@link processMachine}. */
 export interface ProcessMachineInput {
   id: string;
@@ -77,7 +78,7 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
 
   const slot = (cx: number, cy: number): Rect =>
     (
-      <Rect
+      <Box
         x={cx}
         y={cy}
         width={slotW}
@@ -91,7 +92,7 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
     ) as Rect;
 
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 10, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 10, 4)}>
       {inputs.map((input, index) => slot(inputX, inputYs[index]))}
       {outputs.map((output, index) => slot(outputX, outputYs[index]))}
       {inputs.map((input, index) => (
@@ -118,7 +119,7 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
           arrowSize={12}
         />
       ))}
-      <Rect
+      <Box
         ref={boxRef}
         x={0}
         y={boxY}
@@ -137,10 +138,10 @@ export function processMachine(options: ProcessMachineOptions): ProcessMachine {
           letterSpacing={1}
           fill={color}
         />
-      </Rect>
+      </Box>
       {inputs.map((input, index) => label(input.label, inputX, inputYs[index] - slotH / 2 - 14, {fs: 15}))}
       {outputs.map((output, index) => label(output.label, outputX, outputYs[index] - slotH / 2 - 14, {fs: 15}))}
-    </Rect>
+    </Box>
   ) as Rect;
 
   let transients: Node[] = [];

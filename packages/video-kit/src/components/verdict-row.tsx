@@ -1,6 +1,7 @@
 import {Rect, Txt} from '@motion-canvas/2d';
 import {boxStyle, colors, fonts, radius} from '../theme';
 
+import {Box} from '../sketch/box';
 /** Options for {@link verdictRow}. */
 export interface VerdictRowOptions {
   x: number;
@@ -27,7 +28,7 @@ export function verdictRow(options: VerdictRowOptions): Rect {
   const tileW = Math.round(w * 0.52);
 
   return (
-    <Rect
+    <Box
       x={x}
       y={y}
       width={w}
@@ -55,6 +56,6 @@ export function verdictRow(options: VerdictRowOptions): Rect {
         letterSpacing={2}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }

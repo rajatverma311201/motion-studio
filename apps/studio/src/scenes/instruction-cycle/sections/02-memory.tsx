@@ -23,6 +23,7 @@ import {
   writeCell,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 interface BitStripOptions {
   x: number;
   y: number;
@@ -49,7 +50,7 @@ function bitStrip(bits: string, options: BitStripOptions) {
       />
     ) as Txt;
     const square = (
-      <Rect
+      <Box
         x={x + i * step}
         y={y}
         width={size}
@@ -59,7 +60,7 @@ function bitStrip(bits: string, options: BitStripOptions) {
         {...boxStyle(colors.cyan, 4, 2.5)}
       >
         {text}
-      </Rect>
+      </Box>
     ) as Rect;
     squares.push(square);
     texts.push(text);
@@ -138,7 +139,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
 
   // ---- the same bits as a number -----------------------------------------
   const numberCard = (
-    <Rect
+    <Box
       x={-300}
       y={170}
       width={560}
@@ -158,7 +159,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
       />
       <Txt x={-130} y={18} text="00000101" fontFamily={fonts.mono} fontWeight={700} fontSize={38} fill={colors.ink} />
       <Txt x={150} y={18} text="= 5" fontFamily={fonts.mono} fontWeight={700} fontSize={38} fill={colors.lime} />
-    </Rect>
+    </Box>
   ) as Rect;
   add(numberCard);
   yield* say('The same 8 bits can mean a number, like 5…');
@@ -243,7 +244,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
   ];
   const tableHeight = 470;
   const table = (
-    <Rect
+    <Box
       x={-300}
       y={-60}
       width={980}
@@ -285,7 +286,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
         letterSpacing={2}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const tableRows = instructions.map(([opcode, mnemonic, meaning], i) => {
     const row = (
@@ -331,7 +332,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
 
   const readingCard = (x: number, accent: string, title: string, value: string, bottom: string, color: string) =>
     (
-      <Rect x={x} y={-20} width={440} height={200} radius={radius(18)} fill={colors.surf} {...boxStyle(accent, 7, 4)}>
+      <Box x={x} y={-20} width={440} height={200} radius={radius(18)} fill={colors.surf} {...boxStyle(accent, 7, 4)}>
         <Txt
           y={-62}
           text={title}
@@ -343,7 +344,7 @@ export function* memorySection(view: View2D): ThreadGenerator {
         />
         <Txt y={-2} text={value} fontFamily={fonts.mono} fontWeight={700} fontSize={42} fill={colors.ink} />
         <Txt y={62} text={bottom} fontFamily={fonts.mono} fontWeight={700} fontSize={32} fill={color} />
-      </Rect>
+      </Box>
     ) as Rect;
   const numberReading = readingCard(-560, colors.violet, 'AS A NUMBER', '00011100', '= 28', colors.lime);
   const instructionReading = readingCard(-60, colors.yellow, 'AS AN INSTRUCTION', '00011100', 'LOAD 12', colors.yellow);

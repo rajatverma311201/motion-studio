@@ -15,6 +15,7 @@ import {
   withAlpha,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ COMPOSITE INDEX
 export function* compositeIndexesSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -35,7 +36,7 @@ export function* compositeIndexesSection(view: View2D): ThreadGenerator {
   const rowRects = data.map(
     ([l, f], i) =>
       (
-        <Rect
+        <Box
           x={-480}
           y={-300 + i * 42}
           width={560}
@@ -56,13 +57,13 @@ export function* compositeIndexesSection(view: View2D): ThreadGenerator {
           />
           <Txt x={0} offsetX={-1} text={f} fontFamily={fonts.mono} fontSize={22} fill={colors.mute} />
           <Txt x={236} offsetX={1} text={`#${i + 1}`} fontFamily={fonts.mono} fontSize={16} fill={colors.dim} />
-        </Rect>
+        </Box>
       ) as Rect,
   );
   const idxTitle = chip('INDEX ON (last_name, first_name)', colors.violet, {x: -480, y: -380, fs: 22, sh: 6}) as Rect;
   const q = createRef<Txt>();
   const qBox = (
-    <Rect
+    <Box
       x={320}
       y={-240}
       layout
@@ -74,7 +75,7 @@ export function* compositeIndexesSection(view: View2D): ThreadGenerator {
       opacity={0}
     >
       <Txt ref={q} text="" fontFamily={fonts.mono} fontWeight={700} fontSize={26} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
   const verdict = chip('✓ USES THE INDEX', colors.lime, {x: 320, y: -90, fs: 34, sh: 8, mono: false}) as Rect;
   verdict.opacity(0);

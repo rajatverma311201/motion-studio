@@ -2,6 +2,7 @@ import {Circle, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, easeOutCubic, sequence, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, pop, say, shake, boxStyle, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 03 ACID
 export function* acidSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -27,9 +28,9 @@ export function* acidSection(view: View2D): ThreadGenerator {
     ) as Txt;
   const box = (text: string, x: number, y: number, w: number, fill: string, fs = 17) =>
     (
-      <Rect x={x} y={y} width={w} height={60} radius={radius(12)} fill={fill} {...boxStyle(colors.ink, 4, 3)}>
+      <Box x={x} y={y} width={w} height={60} radius={radius(12)} fill={fill} {...boxStyle(colors.ink, 4, 3)}>
         <Txt text={text} fontFamily={fonts.mono} fontWeight={700} fontSize={fs} fill={colors.onAccent} />
-      </Rect>
+      </Box>
     ) as Rect;
 
   const specs: Spec[] = [
@@ -145,7 +146,7 @@ export function* acidSection(view: View2D): ThreadGenerator {
       cap: 'Durability: after COMMIT returns, the data is safe on disk, even if the server dies.',
       micro: function* (s) {
         const body = (
-          <Rect y={-6} width={110} height={84} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
+          <Box y={-6} width={110} height={84} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
         ) as Rect;
         const bot = (
           <Circle y={36} size={[110, 34]} fill={colors.violet} stroke={colors.ink} lineWidth={4} />
@@ -187,11 +188,11 @@ export function* acidSection(view: View2D): ThreadGenerator {
   const screens: Rect[] = [];
   const cards = specs.map((sp, i) => {
     const screen = (
-      <Rect y={170} width={350} height={220} radius={radius(16)} fill={colors.code} stroke={colors.dim} lineWidth={3} />
+      <Box y={170} width={350} height={220} radius={radius(16)} fill={colors.code} stroke={colors.dim} lineWidth={3} />
     ) as Rect;
     screens.push(screen);
     return (
-      <Rect
+      <Box
         x={xs[i]}
         y={-10}
         width={CW}
@@ -200,9 +201,9 @@ export function* acidSection(view: View2D): ThreadGenerator {
         fill={colors.surf}
         {...boxStyle(sp.color, 10, 4)}
       >
-        <Rect y={-215} width={150} height={150} radius={radius(26)} fill={sp.color} stroke={colors.ink} lineWidth={4}>
+        <Box y={-215} width={150} height={150} radius={radius(26)} fill={sp.color} stroke={colors.ink} lineWidth={4}>
           <Txt text={sp.letter} fontFamily={fonts.sans} fontWeight={700} fontSize={120} fill={colors.onAccent} />
-        </Rect>
+        </Box>
         <Txt
           y={-100}
           text={sp.name}
@@ -224,7 +225,7 @@ export function* acidSection(view: View2D): ThreadGenerator {
           fill={colors.mute}
         />
         {screen}
-      </Rect>
+      </Box>
     ) as Rect;
   });
   cards.forEach(c => c.opacity(0));

@@ -14,6 +14,7 @@ import {
   radius,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ PAGES + FANOUT
 export function* pagesAndFanoutSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -29,7 +30,7 @@ export function* pagesAndFanoutSection(view: View2D): ThreadGenerator {
   yield* say('Disks and SSDs read whole pages, typically 8 KB. Reading 1 byte or the whole page costs one I/O.');
   const mkPage = (x: number, keys: number, color: string, title: string, sub: string) => {
     const page = (
-      <Rect x={x} y={-40} width={480} height={300} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 9, 4)} />
+      <Box x={x} y={-40} width={480} height={300} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 9, 4)} />
     ) as Rect;
     const cols = 12;
     for (let i = 0; i < keys; i++) {
@@ -89,7 +90,7 @@ export function* pagesAndFanoutSection(view: View2D): ThreadGenerator {
     const gap = l === 0 ? 0 : l === 1 ? 24 : 14;
     for (let i = 0; i < n; i++) {
       row.add(
-        <Rect
+        <Box
           x={(i - (n - 1) / 2) * (w + gap)}
           width={w}
           height={70}
@@ -201,7 +202,7 @@ export function* pagesAndFanoutSection(view: View2D): ThreadGenerator {
           letterSpacing={1}
           fill={colors.mute}
         />
-        <Rect
+        <Box
           x={-760}
           offsetX={-1}
           width={0}

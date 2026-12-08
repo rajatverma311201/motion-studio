@@ -3,6 +3,7 @@ import {boxStyle, radius} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 /** Optional styling for {@link chip}. */
 export interface ChipOptions {
   fs?: number;
@@ -23,7 +24,7 @@ export interface ChipOptions {
  */
 export function chip(text: string, fill: string, o: ChipOptions = {}): Rect {
   return (
-    <Rect
+    <Box
       layout
       alignItems="center"
       padding={[6, 16]}
@@ -42,7 +43,7 @@ export function chip(text: string, fill: string, o: ChipOptions = {}): Rect {
         fontFamily={o.mono === false ? fonts.sans : fonts.mono}
         letterSpacing={1}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 

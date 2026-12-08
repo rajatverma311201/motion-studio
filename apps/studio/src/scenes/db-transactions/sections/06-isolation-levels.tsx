@@ -2,6 +2,7 @@ import {Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {ThreadGenerator, all, createRef, delay, sequence, waitFor} from '@motion-canvas/core';
 import {chip, colors, fonts, leave, pop, say, boxStyle, radius} from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ 05 ISOLATION LEVELS
 export function* isolationLevelsSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -52,7 +53,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
   });
   const levelCells = rows.map(r => {
     const n = (
-      <Rect
+      <Box
         x={-460}
         y={r.y}
         width={520}
@@ -69,7 +70,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
           letterSpacing={1}
           fill={colors.onAccent}
         />
-      </Rect>
+      </Box>
     ) as Rect;
     n.opacity(0);
     return n;
@@ -77,7 +78,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
   const cells = rows.map(r =>
     r.cells.map((bad, i) => {
       const n = (
-        <Rect
+        <Box
           x={cols[i].x}
           y={r.y}
           width={280}
@@ -94,7 +95,7 @@ export function* isolationLevelsSection(view: View2D): ThreadGenerator {
             fontSize={24}
             fill={bad ? colors.red : colors.lime}
           />
-        </Rect>
+        </Box>
       ) as Rect;
       n.opacity(0);
       return n;

@@ -51,6 +51,7 @@ import {
   type Speed,
 } from './play';
 
+import {Box} from '@motion-studio/video-kit';
 export type {Speed};
 
 /** Handles returned by {@link buildMachine}, used by the lesson sections. */
@@ -117,7 +118,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
   const root = createRef<Node>();
   const fx = createRef<Node>();
   const cpuPanel = (
-    <Rect
+    <Box
       x={CPU_PANEL.x}
       y={CPU_PANEL.y}
       width={CPU_PANEL.w}
@@ -137,7 +138,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         letterSpacing={3}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const regs: Record<RegName | 'Z', RegisterBox> = {
@@ -160,7 +161,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
 
   const aluOp = createRef<Txt>();
   const aluNode = (
-    <Rect
+    <Box
       x={ALU_POS.x}
       y={ALU_POS.y}
       width={ALU_POS.w}
@@ -180,7 +181,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
       />
       <Txt ref={aluOp} y={8} text="—" fontFamily={fonts.mono} fontWeight={700} fontSize={34} fill={colors.ink} />
       <Txt y={ALU_POS.h / 2 - 20} text="ADD · SUB" fontFamily={fonts.mono} fontSize={13} fill={colors.mute} />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const decoderLamps = DECODERS.map(decoder => ({
@@ -194,7 +195,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
     SUB: lamp({label: 'SUB', color: colors.red, w: 106}),
   };
   const cuNode = (
-    <Rect
+    <Box
       x={CU_POS.x}
       y={CU_POS.y}
       width={CU_POS.w}
@@ -222,7 +223,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         lineWidth={2}
       />
       {Object.values(signals).map(signal => signal.node)}
-    </Rect>
+    </Box>
   ) as Rect;
 
   decoderLamps.forEach((decoder, i) => {
@@ -325,7 +326,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
   const bannerChipText = createRef<Txt>();
   const bannerLine = createRef<Txt>();
   const bannerNode = (
-    <Rect
+    <Box
       x={BANNER.x}
       y={BANNER.y}
       width={BANNER.w}
@@ -365,12 +366,12 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         fontSize={17}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const tickText = createRef<Txt>();
   const tickNode = (
-    <Rect
+    <Box
       x={TICK_POS.x}
       y={TICK_POS.y}
       width={TICK_POS.w}
@@ -388,7 +389,7 @@ export function buildMachine(view: View2D, options: BuildMachineOptions): Machin
         letterSpacing={1}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const opcodeBracket = createRef<Line>();

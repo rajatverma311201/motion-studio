@@ -1,10 +1,10 @@
-import {Node, Rect, Txt, type View2D} from '@motion-canvas/2d';
+import {Node, Txt, type View2D} from '@motion-canvas/2d';
 import {all, createRef, waitFor, type ThreadGenerator} from '@motion-canvas/core';
-import {chip, colors, fonts, leave, pop, radius, readSeconds, say, titledPanel} from '@motion-studio/video-kit';
-import {PITFALLS, type Box} from '../layout';
+import {Box, chip, colors, fonts, leave, pop, radius, readSeconds, say, titledPanel} from '@motion-studio/video-kit';
+import {PITFALLS, type Box as LayoutBox} from '../layout';
 
 interface Pitfall {
-  box: Box;
+  box: LayoutBox;
   title: string;
   visual: string;
   attack: string;
@@ -79,9 +79,9 @@ export function* pitfallsSection(view: View2D): ThreadGenerator {
     });
     card.add(
       <Node>
-        <Rect y={-10} width={600} height={46} radius={radius(10)} fill={colors.code} stroke={colors.pink} lineWidth={3}>
+        <Box y={-10} width={600} height={46} radius={radius(10)} fill={colors.code} stroke={colors.pink} lineWidth={3}>
           <Txt text={data.visual} fontFamily={fonts.mono} fontWeight={700} fontSize={18} fill={colors.ink} />
-        </Rect>
+        </Box>
         {chip(data.attack, colors.red, {x: -155, y: 55, fs: 18, sh: 4})}
         {chip(data.fix, colors.lime, {x: 165, y: 55, fs: 18, sh: 4})}
       </Node>,

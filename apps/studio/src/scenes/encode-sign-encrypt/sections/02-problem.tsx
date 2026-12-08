@@ -17,6 +17,7 @@ import {
 } from '@motion-studio/video-kit';
 import {PROBLEM} from '../layout';
 
+import {Box} from '@motion-studio/video-kit';
 function problemIcon(kind: string, x: number, y: number): Node {
   if (kind === 'secrecy') {
     return lockIcon({x, y, size: 44, color: colors.cyan}).node;
@@ -113,7 +114,7 @@ interface ProblemCardOptions {
 function problemCard(options: ProblemCardOptions): Rect {
   const {x, y, w, h, title, question, icon} = options;
   return (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.cyan, 6, 3)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(20)} fill={colors.surf} {...boxStyle(colors.cyan, 6, 3)}>
       {icon}
       <Txt
         x={-w / 2 + 100}
@@ -135,7 +136,7 @@ function problemCard(options: ProblemCardOptions): Rect {
         fontSize={19}
         fill={colors.mute}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 
@@ -155,7 +156,7 @@ export function* problemSection(view: View2D): ThreadGenerator {
     ],
   });
   const network = (
-    <Rect
+    <Box
       x={PROBLEM.network.x}
       y={PROBLEM.network.y}
       width={PROBLEM.network.w}

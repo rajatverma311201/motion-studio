@@ -5,6 +5,7 @@ import {all} from '@motion-canvas/core';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 export interface MiniTreeOptions {
   /** horizontal centre of the root and of the middle leaf */
   cx: number;
@@ -55,7 +56,7 @@ export function miniTree({cx, rootText, rows, rootColor, leafColor, rowFontSize}
     ),
   );
   const root = (
-    <Rect
+    <Box
       x={cx}
       y={rootY}
       width={300}
@@ -65,12 +66,12 @@ export function miniTree({cx, rootText, rows, rootColor, leafColor, rowFontSize}
       {...boxStyle(rootColor, 6, 3.5)}
     >
       <Txt text={rootText} fontFamily={fonts.mono} fontWeight={700} fontSize={24} fill={colors.ink} />
-    </Rect>
+    </Box>
   ) as Rect;
   rows.forEach((rs, i) => {
     const hls: Rect[] = [];
     const leaf = (
-      <Rect
+      <Box
         x={xs[i]}
         y={leafY}
         width={LW}
@@ -88,7 +89,7 @@ export function miniTree({cx, rootText, rows, rootColor, leafColor, rowFontSize}
           hls.push(h);
           return h;
         })}
-      </Rect>
+      </Box>
     ) as Rect;
     leaves.push(leaf);
     rowRects.push(hls);

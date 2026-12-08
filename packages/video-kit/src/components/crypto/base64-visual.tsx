@@ -6,6 +6,7 @@ import {borderWidth, boxStyle, colors, fonts, radius, tintedSurface} from '../..
 import {chip} from '../chip';
 import {label} from '../label';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link base64Visual}. */
 export interface Base64VisualOptions {
   x: number;
@@ -61,7 +62,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
   const byteBoxes = steps.bytes.map((byte, index) => {
     const boxX = (index - (steps.bytes.length - 1) / 2) * (byteWidth + 24);
     const box = (
-      <Rect
+      <Box
         x={boxX}
         y={BYTE_Y}
         width={byteWidth}
@@ -79,7 +80,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
           fill={colors.ink}
         />
         <Txt y={30} text={steps.bits[index]} fontFamily={fonts.mono} fontSize={20} fill={colors.cyan} opacity={0} />
-      </Rect>
+      </Box>
     ) as Rect;
     byteNodes.push(box);
     const bits = box.children()[1] as Txt;
@@ -91,7 +92,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
   const groupBoxes = steps.groups.map((group, index) => {
     const boxX = (index - (steps.groups.length - 1) / 2) * (groupWidth + 18);
     const box = (
-      <Rect
+      <Box
         x={boxX}
         y={GROUP_Y}
         width={groupWidth}
@@ -102,7 +103,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
       >
         <Txt text={group} y={-12} fontFamily={fonts.mono} fontWeight={700} fontSize={24} fill={colors.cyan} />
         <Txt text={`#${steps.indices[index]}`} y={24} fontFamily={fonts.mono} fontSize={18} fill={colors.mute} />
-      </Rect>
+      </Box>
     ) as Rect;
     groupNodes.push(box);
     box.opacity(0);
@@ -131,7 +132,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
   }
 
   const result = (
-    <Rect
+    <Box
       y={RESULT_Y}
       width={Math.max(220, steps.chars.length * 42)}
       height={82}
@@ -142,7 +143,7 @@ export function base64Visual(options: Base64VisualOptions): Base64Visual {
       opacity={0}
     >
       <Txt text={steps.chars.join('')} fontFamily={fonts.mono} fontWeight={700} fontSize={48} fill={colors.lime} />
-    </Rect>
+    </Box>
   ) as Rect;
 
   const standard = chip('STANDARD  +  /  =', colors.surf2, {

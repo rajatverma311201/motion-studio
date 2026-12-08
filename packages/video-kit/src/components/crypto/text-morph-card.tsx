@@ -3,6 +3,7 @@ import {ThreadGenerator} from '@motion-canvas/core';
 import {scrambleText} from '../../animation';
 import {boxStyle, colors, fonts, radius, withAlpha} from '../../theme';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link textMorphCard}. */
 export interface TextMorphCardOptions {
   x: number;
@@ -41,9 +42,9 @@ export function textMorphCard(options: TextMorphCardOptions): TextMorphCard {
     <Txt text={text} fontFamily={fonts.mono} fontWeight={700} fontSize={fontSize} letterSpacing={1} fill={colors.ink} />
   ) as Txt;
   const node = (
-    <Rect x={x} y={y} width={w} height={h} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 10, 4)}>
+    <Box x={x} y={y} width={w} height={h} radius={radius(26)} fill={colors.surf} {...boxStyle(color, 10, 4)}>
       {txt}
-    </Rect>
+    </Box>
   ) as Rect;
 
   function* swap(to: string): ThreadGenerator {

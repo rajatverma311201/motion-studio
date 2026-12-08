@@ -5,6 +5,7 @@ import {borderWidth, colors, fonts, radius, tintedSurface} from '../../theme';
 import {chip} from '../chip';
 import {sequenceLayout} from './sequence-layout';
 
+import {Box} from '../../sketch/box';
 /** One participant in a sequence diagram. */
 export interface SequenceActor {
   id: string;
@@ -84,7 +85,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
   );
   const boxes = actors.map((actor, index) => {
     const box = (
-      <Rect
+      <Box
         x={layout.lifelineX[index]}
         y={layout.actorY}
         width={layout.actorWidth}
@@ -102,7 +103,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
           letterSpacing={1.5}
           fill={actor.color}
         />
-      </Rect>
+      </Box>
     ) as Rect;
     return box;
   });
@@ -190,7 +191,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
     const cardWidth = Math.min(360, Math.max(160, 36 + text.length * 10));
     const cardX = layout.lifelineX[index] + (side === 'right' ? 1 : -1) * (cardWidth / 2 + 24);
     const card = (
-      <Rect
+      <Box
         x={cardX}
         y={rowY}
         width={cardWidth}
@@ -202,7 +203,7 @@ export function sequenceDiagram(options: SequenceDiagramOptions): SequenceDiagra
         opacity={0}
       >
         <Txt text={text} width={cardWidth - 24} textWrap fontFamily={fonts.mono} fontSize={17} fill={colors.ink} />
-      </Rect>
+      </Box>
     ) as Rect;
     layers().add(card);
     transients.push(card);

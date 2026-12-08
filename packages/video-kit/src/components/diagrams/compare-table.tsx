@@ -3,6 +3,7 @@ import {ThreadGenerator, all, createRef, easeInOutCubic, easeOutCubic, sequence}
 import {borderWidth, boxStyle, colors, fonts, radius, withAlpha} from '../../theme';
 import {tableLayout, wrapGrid, type CompareColumn, type CompareRow} from './table-layout';
 
+import {Box} from '../../sketch/box';
 /** Options for {@link compareTable}. */
 export interface CompareTableOptions {
   x: number;
@@ -46,7 +47,7 @@ export function compareTable(options: CompareTableOptions): CompareTable {
 
   const node = (
     <Node x={x} y={y}>
-      <Rect
+      <Box
         width={layout.width}
         height={layout.height}
         radius={radius(22)}

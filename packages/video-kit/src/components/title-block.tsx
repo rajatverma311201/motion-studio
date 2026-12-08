@@ -3,6 +3,7 @@ import {boxStyle, colors, fonts, radius, type ColorName} from '../theme';
 import {getTheme} from '../themes/active-theme';
 import type {TitleStyle} from '../themes/theme-types';
 
+import {Box} from '../sketch/box';
 /** Options for the large intro title block. */
 export interface TitleBlockOptions {
   text: string;
@@ -40,7 +41,7 @@ export function titleBlock(options: TitleBlockOptions): Node {
 
   if (style === 'pill') {
     return (
-      <Rect
+      <Box
         y={y}
         layout
         alignItems="center"
@@ -57,12 +58,12 @@ export function titleBlock(options: TitleBlockOptions): Node {
           fill={colors.onBrand}
           letterSpacing={-1}
         />
-      </Rect>
+      </Box>
     ) as Rect;
   }
 
   return (
-    <Rect
+    <Box
       layout
       alignItems="center"
       padding={[14, 64]}
@@ -79,7 +80,7 @@ export function titleBlock(options: TitleBlockOptions): Node {
         fill={colors.onBrand}
         letterSpacing={-3}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
 
@@ -99,7 +100,7 @@ export interface TitlePillOptions {
 export function titlePill(options: TitlePillOptions): Rect {
   const {text, fill = 'lime', fontSize = 84} = options;
   return (
-    <Rect
+    <Box
       layout
       alignItems="center"
       padding={[8, 36]}
@@ -115,6 +116,6 @@ export function titlePill(options: TitlePillOptions): Rect {
         fill={colors.onAccent}
         letterSpacing={-1}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }

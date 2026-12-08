@@ -16,6 +16,7 @@ import {
   withAlpha,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ FULL TABLE SCAN
 export function* scanSection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -31,7 +32,7 @@ export function* scanSection(view: View2D): ThreadGenerator {
     [9, 'Nisha', 'Kochi'],
   ];
   const sql = (
-    <Rect
+    <Box
       x={-300}
       y={-395}
       layout
@@ -48,11 +49,11 @@ export function* scanSection(view: View2D): ThreadGenerator {
         fontSize={24}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const rowRects: Rect[] = [];
   const tbl = (
-    <Rect
+    <Box
       x={-470}
       y={-5}
       width={700}
@@ -129,7 +130,7 @@ export function* scanSection(view: View2D): ThreadGenerator {
         rowRects.push(r);
         return r;
       })}
-    </Rect>
+    </Box>
   ) as Rect;
   const rowsStat = statCard(310, -190, 380, 140, 'ROWS CHECKED', colors.pink);
   const pagesStat = statCard(720, -190, 380, 140, 'PAGES READ (8 KB)', colors.orange);
@@ -139,7 +140,7 @@ export function* scanSection(view: View2D): ThreadGenerator {
     for (let c = 0; c < 8; c++) {
       blocks.push(
         (
-          <Rect
+          <Box
             x={515 + (c - 3.5) * 52}
             y={-20 + r * 52}
             width={42}

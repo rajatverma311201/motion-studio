@@ -19,6 +19,7 @@ import {
   withAlpha,
 } from '@motion-studio/video-kit';
 
+import {Box} from '@motion-studio/video-kit';
 // ================================================================ CLUSTERED vs SECONDARY
 export function* clusteredVsSecondarySection(view: View2D): ThreadGenerator {
   const root = createRef<Node>();
@@ -53,7 +54,7 @@ export function* clusteredVsSecondarySection(view: View2D): ThreadGenerator {
   [tSec, tClu, subSec, subClu].forEach(n => n.opacity(0));
   const sqlTxt = createRef<Txt>();
   const sql = (
-    <Rect
+    <Box
       x={0}
       y={-400}
       layout
@@ -72,7 +73,7 @@ export function* clusteredVsSecondarySection(view: View2D): ThreadGenerator {
         fontSize={24}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
   const walks = statCard(0, 300, 330, 120, 'TREE WALKS', colors.orange);
   walks.node.opacity(0);

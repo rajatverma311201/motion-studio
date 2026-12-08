@@ -18,6 +18,14 @@ vi.mock('@motion-canvas/2d', () => {
   };
 });
 
+// `Box` is a class extending the real Rect, which this mock replaces; a plain component stands in.
+vi.mock('../sketch/box', () => ({
+  Box: (props: Record<string, unknown>) => {
+    const {children, ...rest} = props;
+    return {props: rest, children: Array.isArray(children) ? children.flat() : children ? [children] : []};
+  },
+}));
+
 import {colors} from '../theme';
 import {stamp} from './stamp';
 

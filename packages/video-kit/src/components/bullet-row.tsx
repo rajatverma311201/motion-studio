@@ -3,6 +3,7 @@ import {boxStyle, radius} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 /**
  * A rounded row card used for bullet points in the B+tree comparison scene.
  * Starts fully transparent so the scene can fade it in.
@@ -12,7 +13,7 @@ import {fonts} from '../theme/fonts';
  */
 export function bulletRow(x: number, y: number, text: string, colour: string, w = 820): Rect {
   return (
-    <Rect
+    <Box
       x={x}
       y={y}
       width={w}
@@ -31,6 +32,6 @@ export function bulletRow(x: number, y: number, text: string, colour: string, w 
         fontSize={25}
         fill={colors.ink}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }

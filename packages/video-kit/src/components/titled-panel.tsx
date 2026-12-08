@@ -3,6 +3,7 @@ import {boxStyle, radius} from '../theme/box-style';
 import {colors} from '../theme/colors';
 import {fonts} from '../theme/fonts';
 
+import {Box} from '../sketch/box';
 /** Options for {@link titledPanel}. */
 export interface TitledPanelOptions {
   x: number;
@@ -22,7 +23,7 @@ export interface TitledPanelOptions {
 export function titledPanel(options: TitledPanelOptions): Rect {
   const {x, y, width, height, title, color} = options;
   return (
-    <Rect x={x} y={y} width={width} height={height} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
+    <Box x={x} y={y} width={width} height={height} radius={radius(22)} fill={colors.surf} {...boxStyle(color, 8, 4)}>
       <Txt
         y={-height / 2 + 30}
         text={title}
@@ -32,6 +33,6 @@ export function titledPanel(options: TitledPanelOptions): Rect {
         letterSpacing={2}
         fill={color}
       />
-    </Rect>
+    </Box>
   ) as Rect;
 }
