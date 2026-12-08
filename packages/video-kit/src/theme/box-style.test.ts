@@ -1,7 +1,7 @@
 import {afterEach, describe, expect, it} from 'vitest';
 import {boxStyle, radius, tintedSurface} from './box-style';
 import {setActiveTheme} from '../themes/active-theme';
-import {withAlpha} from '../themes/color-utils';
+import {mix, withAlpha} from '../themes/color-utils';
 import {neubrutalTheme} from '../themes/neubrutal';
 import {DEFAULT_THEME_ID, registerTheme} from '../themes/registry';
 import {SOFT_SHADOW_DARK, SOFT_SHADOW_LIGHT} from './shadows';
@@ -57,13 +57,32 @@ describe('tintedSurface', () => {
     expect(tintedSurface(accent())).not.toBe(neubrutalTheme.variants.dark.colors.surf);
   });
 
-  it('keeps the plain surface for sketch themes, which draw the accent as hatch or wash', () => {
+  it('washes the surface with the pen colour in sketch themes, except for fill none', () => {
+    const {colors} = neubrutalTheme.variants.dark;
     useElevation('test-tint-sketch', 'none', {sketch: SKETCH});
-    expect(tintedSurface(accent())).toBe(neubrutalTheme.variants.dark.colors.surf);
+    expect(tintedSurface(accent())).toBe(mix(colors.surf, accent(), 0.2));
+    for (const fill of ['wash', 'both'] as const) {
+      useElevation(`test-tint-${fill}`, 'none', {sketch: {...SKETCH, fill}});
+      expect(tintedSurface(accent())).toBe(mix(colors.surf, accent(), 0.2));
+    }
+    useElevation('test-tint-sketch-none', 'none', {sketch: {...SKETCH, fill: 'none'}});
+    expect(tintedSurface(accent())).toBe(colors.surf);
   });
 });
 
 describe('boxStyle', () => {
+  it('strokes with the accent when a sketch theme asks for it, keeping the border width rule', () => {
+    useElevation('test-sketch-accent', 'none', {sketch: SKETCH, borderWidthScale: 0.95});
+    const props = boxStyle(accent(), 8, 4);
+    expect(props.stroke).toBe(accent());
+    expect(props.lineWidth).toBeCloseTo(3.8, 6);
+  });
+
+  it('strokes with the border colour when the sketch asks for it', () => {
+    useElevation('test-sketch-border', 'none', {sketch: {...SKETCH, strokeFrom: 'border'}});
+    expect(boxStyle(accent()).stroke).toBe(neubrutalTheme.variants.dark.colors.border);
+  });
+
   it('keeps the hard offset shadow and border', () => {
     useElevation('test-hard', 'hard');
     const props = boxStyle(accent());

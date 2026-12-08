@@ -37,7 +37,7 @@ export interface ThemeColors {
  *  All lengths are px on the 1920x1080 canvas. Geometry is deterministic: same seed, same wobble. */
 export interface ThemeSketch {
   roughness: number; // max wobble of a stroke in px (0 = perfectly straight)
-  passes: number; // outline passes; 2 = the classic doubled pencil line
+  passes: 1 | 2; // outline passes; 2 = the classic doubled pencil line
   seed: number; // base seed of the wobble
   strokeFrom: SketchStrokeFrom; // outline takes the accent colour or the border colour
   fill: SketchFill; // how a box is filled
@@ -45,7 +45,7 @@ export interface ThemeSketch {
   hatchGap: number; // px between hatch lines
   hatchAlpha: number; // 0..1 hatch opacity
   dashed: [number, number]; // dash pattern of dashed outlines
-  highlight: string; // marker-highlight colour
+  highlight: string | null; // marker-highlight colour; null = no highlighter
   highlightAlpha: number; // 0..1
 }
 
@@ -53,7 +53,7 @@ export interface ThemeBackdropCloud {
   color: string;
   x: number; // 0..1 across the frame
   y: number; // 0..1 down the frame
-  radius: number; // 0..1 of the frame width
+  alpha: number; // opacity, 0.035 to 0.10
 }
 
 /** Painted background replacing the flat `colors.bg` fill. Rendered once, drawn as one image per frame. */

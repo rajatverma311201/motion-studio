@@ -82,7 +82,7 @@ export function progressSegments(count: number, barWidth: number, gap: number): 
 }
 
 /** An axis-aligned box in scene coordinates. */
-export interface Box {
+export interface LayoutBox {
   x0: number;
   y0: number;
   x1: number;
@@ -90,11 +90,11 @@ export interface Box {
 }
 
 /** True when `inner` lies completely inside `outer`. */
-export function boxInside(inner: Box, outer: Box): boolean {
+export function boxInside(inner: LayoutBox, outer: LayoutBox): boolean {
   return inner.x0 >= outer.x0 && inner.x1 <= outer.x1 && inner.y0 >= outer.y0 && inner.y1 <= outer.y1;
 }
 
 /** True when two boxes share any area (touching edges do not count). */
-export function boxIntersects(a: Box, b: Box): boolean {
+export function boxIntersects(a: LayoutBox, b: LayoutBox): boolean {
   return a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 }

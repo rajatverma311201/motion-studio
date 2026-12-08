@@ -1,17 +1,14 @@
 import {describe, expect, it} from 'vitest';
+import {drawPath, pathPoints, toSvgPath, type PathSink} from './path-data';
 import {
-  drawPath,
   handCircle,
   hatchLines,
   highlightBand,
-  pathPoints,
   sketchPolyline,
   sketchRect,
   squiggleUnderline,
   tapeStrip,
-  toSvgPath,
-  type PathSink,
-} from './index';
+} from './sketch-geometry';
 
 /** Distance from a point to the outline of a rounded rectangle centred on the origin. */
 function distanceToRoundedRect(x: number, y: number, w: number, h: number, r: number): number {

@@ -15,6 +15,6 @@ export {
   boxIntersects,
   progressSegments,
   shortSafeBox,
-  type Box,
+  type LayoutBox,
   type ProgressSegments,
 } from './short-layout';

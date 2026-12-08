@@ -8,10 +8,10 @@ import {
   boxIntersects,
   progressSegments,
   shortSafeBox,
-  type Box,
+  type LayoutBox,
 } from './short-layout';
 
-const canvas: Box = {
+const canvas: LayoutBox = {
   x0: -SHORT_SIZE.w / 2,
   x1: SHORT_SIZE.w / 2,
   y0: -SHORT_SIZE.h / 2,
